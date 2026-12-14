@@ -75,7 +75,7 @@
         doc.setFont("helvetica", "bold");
         doc.setFontSize(7.5);
         doc.setTextColor(18, 60, 43);
-        doc.text("TOMBOLA STUDENTATO 1 · CHRISTMAS EDITION", x + pad, y + 4.6);
+        doc.text("TOMBOLA STUDENTATO FSMI · CHRISTMAS EDITION 2026", x + pad, y + 4.6);
 
         // Card number badge (right)
         const badgeText = `CARD #${String(card.id).padStart(2, "0")}`;
