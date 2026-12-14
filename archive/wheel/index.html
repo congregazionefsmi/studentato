@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruota della Fortuna di Natale — Studentato 1</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* Full-viewport locked stage layout with zero page scrollbars */
+        html, body {
+            width: 100vw;
+            height: 100vh;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f9ff;
+            color: #0f172a;
+        }
+
+        .font-festive {
+            font-family: 'Cinzel', serif;
+        }
+
+        /* Crisp Snow White & Frosted Light Blue Winter Christmas Background */
+        .christmas-stage-bg {
+            background:
+                radial-gradient(circle at 50% 45%, #ffffff 0%, #e0f2fe 58%, #bae6fd 100%),
+                #f0f9ff;
+        }
+
+        /* Custom sleek scrollbar inside the textarea and extracted chips strip */
+        textarea::-webkit-scrollbar,
+        #extractedChips::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        textarea::-webkit-scrollbar-track,
+        #extractedChips::-webkit-scrollbar-track {
+            background: rgba(224, 242, 254, 0.7);
+            border-radius: 9999px;
+        }
+        textarea::-webkit-scrollbar-thumb,
+        #extractedChips::-webkit-scrollbar-thumb {
+            background: rgba(56, 189, 248, 0.65);
+            border-radius: 9999px;
+        }
+        textarea::-webkit-scrollbar-thumb:hover,
+        #extractedChips::-webkit-scrollbar-thumb:hover {
+            background: rgba(2, 132, 199, 0.85);
+        }
+
+        /* Wheel ambient icy-blue & silver glow */
+        .wheel-glow {
+            filter: drop-shadow(0 0 32px rgba(56, 189, 248, 0.35)) drop-shadow(0 16px 28px rgba(15, 23, 42, 0.16));
+        }
+
+        /* Center Spin Button Pulse */
+        @keyframes pulse-ring {
+            0% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.85; }
+            70% { transform: translate(-50%, -50%) scale(1.26); opacity: 0; }
+            100% { transform: translate(-50%, -50%) scale(1.26); opacity: 0; }
+        }
+        .spin-pulse::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 100%;
+            border-radius: 9999px;
+            border: 3px solid #38bdf8;
+            animation: pulse-ring 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+            pointer-events: none;
+        }
+
+        /* Twinkling Winter Ice & Festive String Lights */
+        @keyframes twinkle-ice {
+            0%, 100% { opacity: 0.4; transform: scale(0.9); }
+            50% { opacity: 1; transform: scale(1.18); }
+        }
+        @keyframes twinkle-berry {
+            0%, 100% { opacity: 1; transform: scale(1.18); }
+            50% { opacity: 0.4; transform: scale(0.9); }
+        }
+        .bulb-ice { animation: twinkle-ice 2.4s ease-in-out infinite; }
+        .bulb-berry { animation: twinkle-berry 2.4s ease-in-out infinite; }
+
+        /* Frosted Winter Glass Prize Banner */
+        .prize-banner {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(224, 242, 254, 0.95) 50%, rgba(255, 255, 255, 0.94) 100%);
+            box-shadow: 0 10px 26px -5px rgba(14, 116, 144, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        }
+
+        /* Modal pop-in animation */
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.9) translateY(10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-animate {
+            animation: popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="w-screen h-screen overflow-hidden flex flex-row select-none">
+
+    <!-- Ambient Falling Snow & Confetti Overlay Canvas (Non-blocking) -->
+    <canvas id="fxCanvas" class="fixed inset-0 pointer-events-none z-50 w-full h-full"></canvas>
+
+    <!-- LEFT / MAIN STAGE (~70% width, full 100vh height, zero scroll) -->
+    <main class="w-[68%] lg:w-[70%] xl:w-[72%] h-full flex flex-col justify-between relative christmas-stage-bg px-4 py-3 lg:px-6 lg:py-4 overflow-hidden">
+
+        <!-- Decorative Subtle Winter String Lights Strip at Very Top -->
+        <div class="absolute top-0 left-0 right-0 flex justify-around items-center pointer-events-none px-6 opacity-90 pt-1" aria-hidden="true">
+            <span class="w-2.5 h-2.5 rounded-full bg-sky-400 shadow-[0_0_10px_#38bdf8] bulb-ice"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-white border border-sky-300 shadow-[0_0_10px_#bae6fd] bulb-berry"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500 shadow-[0_0_10px_#f43f5e] bulb-ice"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-sky-400 shadow-[0_0_10px_#38bdf8] bulb-berry"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_10px_#22d3ee] bulb-ice"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-white border border-sky-300 shadow-[0_0_10px_#bae6fd] bulb-berry"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500 shadow-[0_0_10px_#f43f5e] bulb-ice"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-sky-400 shadow-[0_0_10px_#38bdf8] bulb-berry"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_10px_#22d3ee] bulb-ice"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-white border border-sky-300 shadow-[0_0_10px_#bae6fd] bulb-berry"></span>
+        </div>
+
+        <!-- COMPACT FESTIVE WINTER HEADER -->
+        <header class="flex items-center justify-between gap-3 z-10 shrink-0 pt-2">
+            <div class="flex items-center gap-3 min-w-0">
+                <!-- Snowflake Ornament Emblem -->
+                <div class="w-9 h-9 lg:w-10 lg:h-10 rounded-xl bg-gradient-to-br from-sky-500 via-blue-600 to-cyan-500 border border-white flex items-center justify-center shadow-md shadow-sky-500/25 shrink-0">
+                    <svg class="w-5 h-5 lg:w-6 lg:h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/>
+                        <circle cx="12" cy="12" r="3" fill="currentColor"/>
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <h1 class="font-festive text-base sm:text-lg lg:text-xl xl:text-2xl font-black tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-sky-900 via-blue-700 to-cyan-700 truncate">
+                        Ruota della Fortuna di Natale — Studentato 1
+                    </h1>
+                    <p class="text-[11px] text-slate-600 font-semibold truncate">
+                        Edizione Inverno &amp; Feste • Premi Spazio o clicca sul centro per girare
+                    </p>
+                </div>
+            </div>
+
+            <!-- Audio Toggle Button -->
+            <button id="soundToggleBtn" type="button" onclick="toggleSound()" title="Attiva / Disattiva Suoni Natalizi" class="pointer-events-auto shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/90 hover:bg-sky-50 border border-sky-200 text-sky-900 text-xs font-bold transition cursor-pointer shadow-sm">
+                <svg id="soundOnIcon" class="w-4 h-4 text-sky-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                </svg>
+                <svg id="soundOffIcon" class="w-4 h-4 text-rose-500 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/>
+                </svg>
+                <span id="soundLabel" class="hidden sm:inline">Audio ON</span>
+            </button>
+        </header>
+
+        <!-- CENTER STAGE: Maximum-Size Responsive Wheel Container -->
+        <div id="wheelStage" class="flex-1 flex items-center justify-center relative my-1 min-h-0 w-full overflow-hidden">
+            <div id="wheelWrapper" class="relative flex items-center justify-center wheel-glow">
+                <canvas id="wheelCanvas" class="pointer-events-auto block rounded-full cursor-pointer" onclick="triggerSpin()"></canvas>
+
+                <!-- Center Frosted Ice & Sky Blue SPIN Hub Button -->
+                <button id="centerSpinBtn" type="button" onclick="triggerSpin()" class="spin-pulse pointer-events-auto absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24 rounded-full bg-gradient-to-b from-sky-500 via-blue-600 to-sky-800 border-4 border-white shadow-[0_0_24px_rgba(14,165,233,0.55)] flex flex-col items-center justify-center text-white font-black tracking-wider hover:scale-105 active:scale-95 transition-transform cursor-pointer z-20 group">
+                    <span class="font-festive text-xs sm:text-sm lg:text-base text-white group-hover:text-sky-100 drop-shadow">GIRA!</span>
+                    <span class="text-[8px] lg:text-[9px] text-sky-100 font-bold uppercase tracking-widest">Natale</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- BOTTOM OF WHEEL STAGE: Editable Prize Bar -->
+        <footer class="shrink-0 z-10 w-full max-w-4xl mx-auto">
+            <div class="prize-banner rounded-2xl border-2 border-sky-300/80 px-3 py-2 lg:px-4 lg:py-2.5 flex items-center gap-3 transition-all focus-within:border-sky-500 focus-within:ring-2 focus-within:ring-sky-400/30">
+                <div class="shrink-0 flex items-center gap-2 bg-sky-100 border border-sky-300 text-sky-900 px-3 py-1.5 rounded-xl">
+                    <!-- Gift Icon -->
+                    <svg class="w-4 h-4 lg:w-5 lg:h-5 shrink-0 text-rose-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/>
+                    </svg>
+                    <span class="text-[11px] lg:text-xs font-extrabold uppercase tracking-wider whitespace-nowrap">PREMIO IN PALIO:</span>
+                </div>
+
+                <div class="flex-1 relative flex items-center min-w-0">
+                    <input
+                        id="prizeInput"
+                        type="text"
+                        value="Panettone Artigianale + Spumante"
+                        placeholder="Scrivi qui il premio del round..."
+                        aria-label="Premio in palio modificabile"
+                        class="w-full bg-transparent text-left text-sm sm:text-base lg:text-xl font-black text-sky-950 placeholder-sky-400 focus:outline-none tracking-tight pr-7"
+                    />
+                    <svg class="w-4 h-4 text-sky-500 absolute right-1.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+                    </svg>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- RIGHT SIDEBAR (~30% width, fixed 100vh, ONLY single multi-line textarea) -->
+    <aside class="w-[32%] lg:w-[30%] xl:w-[28%] h-full shrink-0 bg-gradient-to-b from-white via-[#f4faff] to-[#e6f4fe] border-l border-sky-200 flex flex-col justify-between p-3.5 lg:p-4 z-20 shadow-xl overflow-hidden">
+
+        <!-- Top Sidebar Header & Micro-Controls -->
+        <div class="shrink-0 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+                <h2 class="text-sm lg:text-base font-extrabold text-slate-800 tracking-tight flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-sky-500 inline-block shadow-[0_0_8px_#0ea5e9]"></span>
+                    <span>Sulla ruota: <span id="participantCount" class="text-sky-600">11 / 11</span></span>
+                </h2>
+
+                <!-- Subtle Quick Remove Last Winner Badge (visible if modal closed without removing) -->
+                <button id="sidebarRemoveLastBtn" type="button" onclick="removeLastWinnerFromWheel()" class="pointer-events-auto hidden items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 border border-rose-300 text-[11px] font-bold text-rose-800 transition cursor-pointer truncate max-w-[175px]" title="Escludi l'ultimo vincitore dalla ruota (resta nella lista)">
+                    <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                    <span class="truncate">Escludi: <strong id="sidebarLastWinnerName"></strong></span>
+                </button>
+            </div>
+
+            <!-- Micro-controls: Mescola & Ricomincia Giro Completo -->
+            <div class="flex items-center justify-between gap-1.5">
+                <button type="button" onclick="shuffleLines()" class="pointer-events-auto px-2.5 py-1.5 rounded-xl bg-white hover:bg-sky-50 border border-sky-200 text-sky-900 text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer shrink-0 shadow-xs" title="Mescola casualmente le righe">
+                    <svg class="w-3.5 h-3.5 text-sky-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                    <span>Mescola</span>
+                </button>
+
+                <button id="restartRoundBtn" type="button" onclick="restartFullRound()" disabled class="pointer-events-auto px-3 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 disabled:opacity-45 disabled:pointer-events-none border border-sky-300 text-sky-950 text-xs font-extrabold transition flex items-center gap-1.5 cursor-pointer truncate shadow-xs" title="Rimetti tutti i nomi della lista sulla ruota">
+                    <svg class="w-3.5 h-3.5 text-sky-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                    <span class="truncate">Ricomincia Giro Completo</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- EXCLUSIVELY ONE MULTI-LINE TEXTAREA (Master List stays intact!) -->
+        <div class="flex-1 my-2 min-h-0 flex flex-col">
+            <textarea
+                id="entriesTextarea"
+                oninput="syncItemsFromTextarea()"
+                spellcheck="false"
+                placeholder="Inserisci un nome o elemento per riga..."
+                aria-label="Elenco partecipanti per riga"
+                class="w-full h-full bg-white border-2 border-sky-200 focus:border-sky-500 focus:ring-2 focus:ring-sky-400/20 rounded-2xl p-3.5 text-sm lg:text-[15px] text-slate-800 font-semibold leading-relaxed placeholder-slate-400 focus:outline-none resize-none shadow-inner"
+            >P. Fritz
+P. Mario
+Fra. Lorenzo
+Martin
+Ivan
+Peter
+Reymark
+Rico
+Joshua
+Gerald
+Harold</textarea>
+        </div>
+
+        <!-- Excluded From Wheel Chips (Names stay in the textarea above; click chip to restore individually or click Ricomincia Giro Completo) -->
+        <div id="extractedSection" class="hidden shrink-0 mb-2 bg-sky-100/85 border border-sky-300 rounded-xl p-2">
+            <div class="flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-wider text-sky-900 mb-1.5 px-0.5">
+                <span>Già estratti (<span id="extractedCount">0</span>) — restano in lista</span>
+                <button type="button" onclick="restartFullRound()" class="pointer-events-auto text-rose-600 hover:text-rose-700 underline cursor-pointer shrink-0">Ricomincia Giro Completo</button>
+            </div>
+            <div id="extractedChips" class="flex flex-wrap gap-1 max-h-16 overflow-y-auto pr-0.5"></div>
+        </div>
+
+        <!-- Bottom Sidebar Controls: Auto-Remove Toggle & Main Spin CTA -->
+        <div class="shrink-0 space-y-2 pt-0.5">
+            <label class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white/90 border border-sky-200 hover:border-sky-400 cursor-pointer transition shadow-xs">
+                <span class="text-xs font-bold text-slate-700">Escludi dalla ruota dopo il giro</span>
+                <input id="autoRemoveToggle" type="checkbox" class="pointer-events-auto w-4 h-4 rounded accent-sky-600 cursor-pointer shrink-0">
+            </label>
+
+            <button type="button" onclick="triggerSpin()" class="pointer-events-auto w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-sky-600 via-blue-600 to-cyan-600 hover:from-sky-500 hover:to-cyan-500 active:scale-[0.99] text-white font-festive font-black text-sm lg:text-base tracking-wider uppercase border border-white/60 shadow-lg shadow-sky-600/25 transition cursor-pointer flex items-center justify-center gap-2">
+                <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/></svg>
+                <span>Gira la Ruota</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- CELEBRATORY WINTER CHRISTMAS WINNER MODAL -->
+    <div id="winnerModal" class="pointer-events-auto fixed inset-0 z-40 hidden items-center justify-center p-4 bg-slate-900/45 backdrop-blur-md">
+        <div class="modal-animate pointer-events-auto relative w-full max-w-md bg-gradient-to-b from-white via-[#f0f9ff] to-[#e0f2fe] border-2 border-sky-300 rounded-3xl p-6 sm:p-7 text-center shadow-[0_20px_60px_rgba(2,132,199,0.28)]">
+
+            <!-- Festive Snowflake / Star Badge -->
+            <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-sky-400 via-blue-600 to-cyan-500 flex items-center justify-center shadow-lg shadow-sky-500/30 border-2 border-white">
+                <svg class="w-9 h-9 text-white" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+                </svg>
+            </div>
+
+            <p class="font-festive text-xs sm:text-sm font-extrabold uppercase tracking-[0.22em] text-sky-700">
+                ❄️ Complimenti! ❄️
+            </p>
+
+            <!-- Winning Name -->
+            <h3 id="modalWinnerName" class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight break-words my-2.5">
+                Vincitore
+            </h3>
+
+            <!-- Current Round Prize Box -->
+            <div class="mt-3 mb-6 bg-white/90 border border-sky-200 rounded-2xl p-3.5 shadow-xs">
+                <span class="block text-[10px] font-bold uppercase tracking-widest text-sky-600 mb-1">Premio Vinto</span>
+                <p id="modalPrizeDisplay" class="text-sm sm:text-base font-extrabold text-slate-800 break-words">
+                    Panettone Artigianale + Spumante
+                </p>
+            </div>
+
+            <!-- Post-Round Actions -->
+            <div class="space-y-2.5">
+                <button id="modalRemoveBtn" type="button" onclick="removeWinnerAndContinue()" class="pointer-events-auto w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 active:scale-[0.98] text-white font-extrabold text-sm sm:text-base border border-rose-200 shadow-lg shadow-rose-600/25 transition flex items-center justify-center gap-2 cursor-pointer">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7a4 4 0 11-8 0 4 4 0 018 0zM9 14a6 6 0 00-6 6v1h12v-1a6 6 0 00-6-6zM21 12h-6"/>
+                    </svg>
+                    <span id="modalRemoveBtnLabel">Rimuovi dalla ruota e Continua</span>
+                </button>
+
+                <button type="button" onclick="keepWinnerAndContinue()" class="pointer-events-auto w-full py-3 px-5 rounded-2xl bg-white hover:bg-sky-100 border border-sky-300 text-sky-900 font-bold text-sm transition cursor-pointer">
+                    Mantieni sulla ruota e Continua
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * WINTER WONDERLAND WHITE & LIGHT BLUE CHRISTMAS PALETTE
+         * Alternating frosted snow white, sky blue, royal winter blue, glacial cyan, silver ice, and festive berry red
+         */
+        const CHRISTMAS_PALETTE = [
+            { bg: '#ffffff', text: '#0c4a6e' }, // Snow White
+            { bg: '#0284c7', text: '#ffffff' }, // Winter Sky Blue
+            { bg: '#bae6fd', text: '#0f172a' }, // Frosted Ice Blue
+            { bg: '#0369a1', text: '#ffffff' }, // Deep Glacial Blue
+            { bg: '#e0f2fe', text: '#0c4a6e' }, // Pale Powder Blue
+            { bg: '#e11d48', text: '#ffffff' }  // Festive Holly Berry Accent
+        ];
+
+        // Single non-duplicated state declarations
+        let currentAngle = 0;
+        let angularVelocity = 0;
+        let isSpinning = false;
+        let lastTickSlice = -1;
+        let flapperDeflection = 0;
+        let soundEnabled = true;
+
+        // DOM Elements
+        const wheelStage = document.getElementById('wheelStage');
+        const wheelCanvas = document.getElementById('wheelCanvas');
+        const ctx = wheelCanvas.getContext('2d');
+        const entriesTextarea = document.getElementById('entriesTextarea');
+        const participantCountEl = document.getElementById('participantCount');
+        const winnerModal = document.getElementById('winnerModal');
+        const modalRemoveBtn = document.getElementById('modalRemoveBtn');
+        const modalRemoveBtnLabel = document.getElementById('modalRemoveBtnLabel');
+        const sidebarRemoveLastBtn = document.getElementById('sidebarRemoveLastBtn');
+        const sidebarLastWinnerNameEl = document.getElementById('sidebarLastWinnerName');
+        const restartRoundBtn = document.getElementById('restartRoundBtn');
+        const extractedSection = document.getElementById('extractedSection');
+        const extractedChips = document.getElementById('extractedChips');
+        const extractedCountEl = document.getElementById('extractedCount');
+
+        // Master list & round-exclusion state
+        let masterEntries = [];
+        let excludedIndices = new Set();
+        let activeEntries = [];
+        let prevTextareaValue = null;
+        let lastWinnerMasterIndex = null;
+        let lastWinnerText = null;
+
+        /**
+         * WEB AUDIO API: CHRISTMAS SLEIGH BELLS & CHIME FANFARE (Safe fallback if blocked/unavailable)
+         */
+        let audioCtx = null;
+
+        function ensureAudio() {
+            try {
+                if (!audioCtx) {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (AudioCtx) audioCtx = new AudioCtx();
+                }
+                if (audioCtx && audioCtx.state === 'suspended') {
+                    audioCtx.resume().catch(() => {});
+                }
+            } catch (e) {
+                audioCtx = null;
+            }
+        }
+
+        function playSleighTick() {
+            if (!soundEnabled) return;
+            try {
+                ensureAudio();
+                if (!audioCtx) return;
+
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const shimmer = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(880, now);
+                osc.frequency.exponentialRampToValueAtTime(320, now + 0.045);
+
+                shimmer.type = 'sine';
+                shimmer.frequency.setValueAtTime(2637, now);
+                shimmer.frequency.exponentialRampToValueAtTime(1760, now + 0.045);
+
+                gain.gain.setValueAtTime(0.16, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+
+                osc.connect(gain);
+                shimmer.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start(now);
+                shimmer.start(now);
+                osc.stop(now + 0.055);
+                shimmer.stop(now + 0.055);
+            } catch (e) {}
+        }
+
+        function playChristmasFanfare() {
+            if (!soundEnabled) return;
+            try {
+                ensureAudio();
+                if (!audioCtx) return;
+
+                const melody = [
+                    { freq: 659.25, time: 0.00, dur: 0.14 },
+                    { freq: 659.25, time: 0.14, dur: 0.14 },
+                    { freq: 659.25, time: 0.28, dur: 0.24 },
+                    { freq: 783.99, time: 0.52, dur: 0.18 },
+                    { freq: 523.25, time: 0.70, dur: 0.18 },
+                    { freq: 587.33, time: 0.88, dur: 0.18 },
+                    { freq: 659.25, time: 1.06, dur: 0.55 }
+                ];
+
+                melody.forEach(note => {
+                    const start = audioCtx.currentTime + note.time;
+                    const osc = audioCtx.createOscillator();
+                    const bellOver = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(note.freq, start);
+
+                    bellOver.type = 'triangle';
+                    bellOver.frequency.setValueAtTime(note.freq * 2, start);
+
+                    gain.gain.setValueAtTime(0.001, start);
+                    gain.gain.linearRampToValueAtTime(0.22, start + 0.025);
+                    gain.gain.exponentialRampToValueAtTime(0.001, start + note.dur);
+
+                    osc.connect(gain);
+                    bellOver.connect(gain);
+                    gain.connect(audioCtx.destination);
+
+                    osc.start(start);
+                    bellOver.start(start);
+                    osc.stop(start + note.dur + 0.05);
+                    bellOver.stop(start + note.dur + 0.05);
+                });
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundOnIcon').classList.toggle('hidden', !soundEnabled);
+            document.getElementById('soundOffIcon').classList.toggle('hidden', soundEnabled);
+            document.getElementById('soundLabel').textContent = soundEnabled ? 'Audio ON' : 'Muto';
+            if (soundEnabled) {
+                ensureAudio();
+                playSleighTick();
+            }
+        }
+
+        /**
+         * Reconciles `excludedIndices` across edits and duplicate names
+         */
+        function reconcileExclusions(prevMaster, nextMaster, prevExcluded) {
+            const nextExcluded = new Set();
+            if (!prevExcluded || prevExcluded.size === 0 || nextMaster.length === 0) {
+                return nextExcluded;
+            }
+
+            const queuesByText = new Map();
+            prevMaster.forEach(entry => {
+                if (!queuesByText.has(entry.text)) {
+                    queuesByText.set(entry.text, []);
+                }
+                queuesByText.get(entry.text).push({
+                    index: entry.index,
+                    excluded: prevExcluded.has(entry.index)
+                });
+            });
+
+            nextMaster.forEach(entry => {
+                const queue = queuesByText.get(entry.text);
+                if (queue && queue.length > 0) {
+                    const matched = queue.shift();
+                    if (matched.excluded && entry.index < nextMaster.length) {
+                        nextExcluded.add(entry.index);
+                    }
+                }
+            });
+
+            return nextExcluded;
+        }
+
+        /**
+         * Recomputes `activeEntries` and redraws the wheel without altering `#entriesTextarea`
+         */
+        function applyWheelExclusions() {
+            activeEntries = masterEntries.filter(entry => !excludedIndices.has(entry.index));
+
+            if (lastWinnerMasterIndex !== null) {
+                if (lastWinnerMasterIndex < 0 || lastWinnerMasterIndex >= masterEntries.length) {
+                    const fallback = lastWinnerText
+                        ? masterEntries.find(e => e.text === lastWinnerText)
+                        : null;
+                    if (fallback) {
+                        lastWinnerMasterIndex = fallback.index;
+                    } else {
+                        lastWinnerMasterIndex = null;
+                        lastWinnerText = null;
+                        hideSidebarRemoveBtn();
+                    }
+                } else {
+                    const matched = masterEntries[lastWinnerMasterIndex];
+                    if (matched && matched.text) {
+                        lastWinnerText = matched.text;
+                        if (!sidebarRemoveLastBtn.classList.contains('hidden')) {
+                            sidebarLastWinnerNameEl.textContent = lastWinnerText;
+                        }
+                    } else {
+                        lastWinnerMasterIndex = null;
+                        lastWinnerText = null;
+                        hideSidebarRemoveBtn();
+                    }
+                }
+            }
+
+            participantCountEl.textContent = `${activeEntries.length} / ${masterEntries.length}`;
+            updateRoundTrackingUI();
+            drawWheel();
+        }
+
+        /**
+         * Parses `#entriesTextarea` into `masterEntries`
+         */
+        function syncItemsFromTextarea() {
+            try {
+                const currentTextareaValue = entriesTextarea.value;
+                const rawLines = currentTextareaValue.split('\n');
+                const nextMaster = [];
+
+                rawLines.forEach(line => {
+                    const trimmed = line.trim();
+                    if (trimmed.length > 0) {
+                        nextMaster.push({
+                            index: nextMaster.length,
+                            text: trimmed
+                        });
+                    }
+                });
+
+                if (prevTextareaValue === null) {
+                    excludedIndices = new Set();
+                } else if (prevTextareaValue !== currentTextareaValue) {
+                    excludedIndices = reconcileExclusions(masterEntries, nextMaster, excludedIndices);
+                }
+
+                prevTextareaValue = currentTextareaValue;
+                masterEntries = nextMaster;
+                applyWheelExclusions();
+            } catch (e) {
+                console.error('Error syncing textarea items:', e);
+            }
+        }
+
+        function shuffleLines() {
+            if (isSpinning || masterEntries.length < 2) return;
+            try {
+                const lines = masterEntries.map(e => e.text);
+                for (let i = lines.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [lines[i], lines[j]] = [lines[j], lines[i]];
+                }
+                const nextValue = lines.join('\n');
+                const nextMaster = lines.map((text, idx) => ({ index: idx, text }));
+                excludedIndices = reconcileExclusions(masterEntries, nextMaster, excludedIndices);
+                masterEntries = nextMaster;
+                prevTextareaValue = nextValue;
+                entriesTextarea.value = nextValue;
+                lastWinnerMasterIndex = null;
+                lastWinnerText = null;
+                hideSidebarRemoveBtn();
+                applyWheelExclusions();
+            } catch (e) {
+                console.error('Error shuffling lines:', e);
+            }
+        }
+
+        function excludeMasterIndexFromWheel(masterIdx) {
+            if (
+                typeof masterIdx !== 'number' ||
+                !Number.isInteger(masterIdx) ||
+                masterIdx < 0 ||
+                masterIdx >= masterEntries.length
+            ) {
+                return false;
+            }
+            excludedIndices.add(masterIdx);
+            applyWheelExclusions();
+            return true;
+        }
+
+        function restoreExcludedIndex(masterIdx) {
+            if (isSpinning) return;
+            if (excludedIndices.has(masterIdx)) {
+                excludedIndices.delete(masterIdx);
+                applyWheelExclusions();
+            }
+        }
+
+        function restartFullRound() {
+            if (isSpinning || excludedIndices.size === 0) return;
+            excludedIndices.clear();
+            lastWinnerMasterIndex = null;
+            lastWinnerText = null;
+            hideSidebarRemoveBtn();
+            applyWheelExclusions();
+        }
+
+        function updateRoundTrackingUI() {
+            const sortedExcludedIndices = Array.from(excludedIndices)
+                .filter(idx => idx >= 0 && idx < masterEntries.length)
+                .sort((a, b) => a - b);
+
+            restartRoundBtn.disabled = sortedExcludedIndices.length === 0;
+            extractedCountEl.textContent = sortedExcludedIndices.length;
+
+            if (sortedExcludedIndices.length === 0) {
+                extractedSection.classList.add('hidden');
+                extractedChips.innerHTML = '';
+                return;
+            }
+
+            extractedSection.classList.remove('hidden');
+            extractedChips.innerHTML = '';
+
+            sortedExcludedIndices.forEach(masterIdx => {
+                const entry = masterEntries[masterIdx];
+                if (!entry || !entry.text) return;
+
+                const chip = document.createElement('button');
+                chip.type = 'button';
+                chip.className = 'pointer-events-auto inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white hover:bg-sky-600 border border-sky-300 text-[11px] text-sky-950 hover:text-white transition cursor-pointer max-w-full shadow-2xs';
+                chip.title = `"${entry.text}" resta nella lista. Clicca per reinserire solo questo nome.`;
+                chip.onclick = () => restoreExcludedIndex(masterIdx);
+
+                const labelSpan = document.createElement('span');
+                labelSpan.className = 'line-through opacity-75 truncate max-w-[145px]';
+                labelSpan.textContent = entry.text;
+
+                const restoreIcon = document.createElement('span');
+                restoreIcon.className = 'text-sky-600 group-hover:text-white font-bold text-[10px] shrink-0';
+                restoreIcon.textContent = '+';
+
+                chip.appendChild(labelSpan);
+                chip.appendChild(restoreIcon);
+                extractedChips.appendChild(chip);
+            });
+        }
+
+        /**
+         * DYNAMIC MAX-SIZE WHEEL SIZING VIA RESIZE OBSERVER + DPR SCALING
+         */
+        function resizeWheelCanvas() {
+            try {
+                const rect = wheelStage.getBoundingClientRect();
+                const maxDim = Math.min(rect.width, rect.height) - 8;
+                const size = Math.max(220, Math.floor(maxDim));
+
+                const dpr = window.devicePixelRatio || 1;
+                wheelCanvas.style.width = `${size}px`;
+                wheelCanvas.style.height = `${size}px`;
+                wheelCanvas.width = Math.floor(size * dpr);
+                wheelCanvas.height = Math.floor(size * dpr);
+
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                drawWheel();
+            } catch (e) {}
+        }
+
+        if (typeof ResizeObserver !== 'undefined') {
+            const stageObserver = new ResizeObserver(() => {
+                resizeWheelCanvas();
+            });
+            stageObserver.observe(wheelStage);
+        }
+
+        /**
+         * RENDER WINTER WHITE & LIGHT BLUE CHRISTMAS WHEEL
+         */
+        function drawWheel() {
+            const width = parseFloat(wheelCanvas.style.width) || 420;
+            const height = parseFloat(wheelCanvas.style.height) || 420;
+            const cx = width / 2;
+            const cy = height / 2;
+            const outerRadius = Math.min(cx, cy) - 18;
+
+            ctx.clearRect(0, 0, width, height);
+
+            const emptyMessage = masterEntries.length > 0 && activeEntries.length === 0
+                ? "Tutti estratti! Premi Ricomincia Giro"
+                : "Aggiungi nomi a destra →";
+            const activeList = activeEntries.length > 0 ? activeEntries.map(e => e.text) : [emptyMessage];
+            const count = activeList.length;
+            const arc = (Math.PI * 2) / count;
+
+            // 1. Frosted Silver & Ice-Blue Metallic Outer Frame
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(cx, cy, outerRadius + 11, 0, Math.PI * 2);
+            const iceRim = ctx.createLinearGradient(0, 0, width, height);
+            iceRim.addColorStop(0, '#ffffff');
+            iceRim.addColorStop(0.35, '#7dd3fc');
+            iceRim.addColorStop(0.7, '#e0f2fe');
+            iceRim.addColorStop(1, '#0284c7');
+            ctx.fillStyle = iceRim;
+            ctx.fill();
+
+            // Deep Winter Sky Inner Bezel Groove
+            ctx.beginPath();
+            ctx.arc(cx, cy, outerRadius + 4, 0, Math.PI * 2);
+            ctx.fillStyle = '#0c4a6e';
+            ctx.fill();
+            ctx.restore();
+
+            // 2. Draw Winter Slices
+            for (let i = 0; i < count; i++) {
+                const startAngle = currentAngle + i * arc;
+                const endAngle = startAngle + arc;
+                const paletteItem = CHRISTMAS_PALETTE[i % CHRISTMAS_PALETTE.length];
+
+                ctx.save();
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.arc(cx, cy, outerRadius, startAngle, endAngle);
+                ctx.closePath();
+
+                ctx.fillStyle = paletteItem.bg;
+                ctx.fill();
+
+                const radialDepth = ctx.createRadialGradient(cx, cy, outerRadius * 0.14, cx, cy, outerRadius);
+                radialDepth.addColorStop(0, 'rgba(14, 116, 144, 0.08)');
+                radialDepth.addColorStop(0.75, 'rgba(255, 255, 255, 0.08)');
+                radialDepth.addColorStop(1, 'rgba(12, 74, 110, 0.12)');
+                ctx.fillStyle = radialDepth;
+                ctx.fill();
+
+                ctx.lineWidth = count > 28 ? 1 : 2;
+                ctx.strokeStyle = 'rgba(125, 211, 252, 0.85)';
+                ctx.stroke();
+
+                // 3. Slice Participant Label
+                ctx.translate(cx, cy);
+                ctx.rotate(startAngle + arc / 2);
+
+                ctx.textAlign = 'right';
+                ctx.textBaseline = 'middle';
+                ctx.fillStyle = paletteItem.text;
+
+                const dynamicMax = Math.max(11, Math.min(25, Math.floor(outerRadius / (count * 0.43))));
+                const fontSize = Math.min(dynamicMax, Math.floor(outerRadius * 0.08));
+                ctx.font = `800 ${fontSize}px Inter, sans-serif`;
+
+                const textRadius = outerRadius - 22;
+                const maxTextWidth = outerRadius * 0.62;
+                let text = activeList[i];
+                if (ctx.measureText(text).width > maxTextWidth) {
+                    while (text.length > 1 && ctx.measureText(text + '…').width > maxTextWidth) {
+                        text = text.slice(0, -1);
+                    }
+                    text += '…';
+                }
+
+                ctx.shadowColor = paletteItem.text === '#ffffff' ? 'rgba(12, 74, 110, 0.45)' : 'rgba(255, 255, 255, 0.7)';
+                ctx.shadowBlur = 2;
+                ctx.fillText(text, textRadius, 0);
+                ctx.restore();
+            }
+
+            // 4. Frosted Silver Rim Pegs (Pins)
+            for (let i = 0; i < count; i++) {
+                const pegAngle = currentAngle + i * arc;
+                const px = cx + Math.cos(pegAngle) * (outerRadius - 5);
+                const py = cy + Math.sin(pegAngle) * (outerRadius - 5);
+
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(px, py, count > 32 ? 2 : 3.5, 0, Math.PI * 2);
+                ctx.fillStyle = '#ffffff';
+                ctx.shadowColor = 'rgba(12, 74, 110, 0.6)';
+                ctx.shadowBlur = 3;
+                ctx.fill();
+                ctx.restore();
+            }
+
+            // 5. Festive Holly-Red & Silver Top Pointer Flapper (12 o'clock)
+            drawWinterPointer(cx, cy - outerRadius - 12);
+        }
+
+        function drawWinterPointer(x, y) {
+            ctx.save();
+            ctx.translate(x, y + 6);
+            ctx.rotate(flapperDeflection);
+
+            ctx.shadowColor = 'rgba(15, 23, 42, 0.35)';
+            ctx.shadowBlur = 8;
+            ctx.shadowOffsetY = 4;
+
+            ctx.beginPath();
+            ctx.moveTo(-16, -8);
+            ctx.lineTo(16, -8);
+            ctx.lineTo(0, 27);
+            ctx.closePath();
+
+            const grad = ctx.createLinearGradient(0, -8, 0, 27);
+            grad.addColorStop(0, '#fda4af');
+            grad.addColorStop(0.5, '#e11d48');
+            grad.addColorStop(1, '#9f1239');
+            ctx.fillStyle = grad;
+            ctx.fill();
+
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = '#ffffff';
+            ctx.stroke();
+
+            // Ice crystal rivet at top of pointer
+            ctx.beginPath();
+            ctx.arc(0, -2, 4.5, 0, Math.PI * 2);
+            ctx.fillStyle = '#e0f2fe';
+            ctx.fill();
+
+            ctx.restore();
+        }
+
+        /**
+         * SPIN PHYSICS & WINNER DETECTION
+         */
+        function getPointerSliceIndex() {
+            if (activeEntries.length === 0) return -1;
+            const count = activeEntries.length;
+            const arc = (Math.PI * 2) / count;
+            const pointerAngle = (Math.PI * 1.5 - currentAngle) % (Math.PI * 2);
+            const normalized = (pointerAngle + Math.PI * 2) % (Math.PI * 2);
+            return Math.floor(normalized / arc) % count;
+        }
+
+        function triggerSpin() {
+            if (isSpinning || activeEntries.length === 0) return;
+
+            ensureAudio();
+            hideSidebarRemoveBtn();
+            isSpinning = true;
+
+            angularVelocity = 0.35 + Math.random() * 0.22;
+            lastTickSlice = getPointerSliceIndex();
+            requestAnimationFrame(animateSpin);
+        }
+
+        function animateSpin() {
+            if (!isSpinning) return;
+
+            currentAngle = (currentAngle + angularVelocity) % (Math.PI * 2);
+
+            if (angularVelocity > 0.08) {
+                angularVelocity *= 0.991;
+            } else if (angularVelocity > 0.02) {
+                angularVelocity *= 0.986;
+            } else {
+                angularVelocity *= 0.978;
+            }
+
+            const currentSlice = getPointerSliceIndex();
+            if (currentSlice !== lastTickSlice) {
+                lastTickSlice = currentSlice;
+                playSleighTick();
+                flapperDeflection = -Math.min(0.42, angularVelocity * 1.3 + 0.14);
+            }
+
+            flapperDeflection *= 0.78;
+            drawWheel();
+
+            if (angularVelocity < 0.0012) {
+                isSpinning = false;
+                angularVelocity = 0;
+                flapperDeflection = 0;
+                drawWheel();
+                handleRoundFinished();
+            } else {
+                requestAnimationFrame(animateSpin);
+            }
+        }
+
+        function handleRoundFinished() {
+            const winSliceIdx = getPointerSliceIndex();
+            if (winSliceIdx < 0 || winSliceIdx >= activeEntries.length) return;
+
+            const winningEntry = activeEntries[winSliceIdx];
+            if (!winningEntry || !winningEntry.text || !winningEntry.text.trim()) return;
+
+            lastWinnerMasterIndex = winningEntry.index;
+            lastWinnerText = winningEntry.text.trim();
+
+            playChristmasFanfare();
+            triggerFestiveBurst();
+
+            const autoRemove = document.getElementById('autoRemoveToggle').checked;
+            if (autoRemove) {
+                excludeMasterIndexFromWheel(lastWinnerMasterIndex);
+                openWinnerModal(lastWinnerText, true);
+            } else {
+                openWinnerModal(lastWinnerText, false);
+            }
+        }
+
+        function resolveWinnerMasterIndex() {
+            if (
+                typeof lastWinnerMasterIndex === 'number' &&
+                Number.isInteger(lastWinnerMasterIndex) &&
+                lastWinnerMasterIndex >= 0 &&
+                lastWinnerMasterIndex < masterEntries.length
+            ) {
+                return lastWinnerMasterIndex;
+            }
+            if (lastWinnerText) {
+                const activeMatch = activeEntries.find(e => e.text === lastWinnerText);
+                if (activeMatch) return activeMatch.index;
+
+                const masterMatch = masterEntries.find(e => e.text === lastWinnerText);
+                if (masterMatch) return masterMatch.index;
+            }
+            return null;
+        }
+
+        /**
+         * CELEBRATORY WINNER MODAL & POST-ROUND EXCLUSION
+         */
+        function openWinnerModal(winnerName, alreadyRemoved) {
+            const safeWinner = (typeof winnerName === 'string' && winnerName.trim())
+                ? winnerName.trim()
+                : (typeof lastWinnerText === 'string' && lastWinnerText.trim()
+                    ? lastWinnerText.trim()
+                    : null);
+
+            if (!safeWinner) return;
+
+            const currentPrize = document.getElementById('prizeInput').value.trim() || "Premio di Natale";
+            document.getElementById('modalWinnerName').textContent = safeWinner;
+            document.getElementById('modalPrizeDisplay').textContent = currentPrize;
+
+            const resolvedIdx = resolveWinnerMasterIndex();
+            const isAlreadyExcluded = alreadyRemoved ||
+                (resolvedIdx !== null && excludedIndices.has(resolvedIdx));
+
+            modalRemoveBtn.classList.remove('hidden');
+            modalRemoveBtn.disabled = isAlreadyExcluded || resolvedIdx === null;
+            modalRemoveBtn.classList.toggle('opacity-55', modalRemoveBtn.disabled);
+            modalRemoveBtn.classList.toggle('pointer-events-none', modalRemoveBtn.disabled);
+            modalRemoveBtnLabel.textContent = isAlreadyExcluded
+                ? 'Escluso dalla ruota — Continua'
+                : 'Rimuovi dalla ruota e Continua';
+
+            winnerModal.classList.remove('hidden');
+            winnerModal.classList.add('flex');
+        }
+
+        function removeWinnerAndContinue() {
+            const targetIdx = resolveWinnerMasterIndex();
+            if (targetIdx !== null) {
+                excludeMasterIndexFromWheel(targetIdx);
+            }
+            lastWinnerText = null;
+            lastWinnerMasterIndex = null;
+            hideSidebarRemoveBtn();
+            closeModalOnly();
+        }
+
+        function keepWinnerAndContinue() {
+            closeModalOnly();
+            const targetIdx = resolveWinnerMasterIndex();
+            const safeName = (typeof lastWinnerText === 'string' && lastWinnerText.trim())
+                ? lastWinnerText.trim()
+                : (targetIdx !== null && masterEntries[targetIdx] ? masterEntries[targetIdx].text : '');
+
+            if (targetIdx !== null && !excludedIndices.has(targetIdx) && safeName) {
+                lastWinnerMasterIndex = targetIdx;
+                lastWinnerText = safeName;
+                sidebarLastWinnerNameEl.textContent = safeName;
+                sidebarRemoveLastBtn.disabled = false;
+                sidebarRemoveLastBtn.classList.remove('hidden');
+                sidebarRemoveLastBtn.classList.add('inline-flex');
+            } else {
+                hideSidebarRemoveBtn();
+            }
+        }
+
+        function removeLastWinnerFromWheel() {
+            const targetIdx = resolveWinnerMasterIndex();
+            if (targetIdx !== null) {
+                excludeMasterIndexFromWheel(targetIdx);
+            }
+            lastWinnerText = null;
+            lastWinnerMasterIndex = null;
+            hideSidebarRemoveBtn();
+        }
+
+        function hideSidebarRemoveBtn() {
+            sidebarLastWinnerNameEl.textContent = '';
+            sidebarRemoveLastBtn.classList.add('hidden');
+            sidebarRemoveLastBtn.classList.remove('inline-flex');
+        }
+
+        function closeModalOnly() {
+            winnerModal.classList.add('hidden');
+            winnerModal.classList.remove('flex');
+        }
+
+        /**
+         * CONTINUOUS GENTLE SNOWFALL + WINTER CONFETTI BURST ON SINGLE FX CANVAS
+         */
+        const fxCanvas = document.getElementById('fxCanvas');
+        const fxCtx = fxCanvas.getContext('2d');
+        let snowflakes = [];
+        let confetti = [];
+
+        function initSnowflakes() {
+            fxCanvas.width = window.innerWidth;
+            fxCanvas.height = window.innerHeight;
+            snowflakes = [];
+            for (let i = 0; i < 65; i++) {
+                snowflakes.push({
+                    x: Math.random() * fxCanvas.width,
+                    y: Math.random() * fxCanvas.height,
+                    r: Math.random() * 2.8 + 1.2,
+                    vy: Math.random() * 0.75 + 0.3,
+                    vx: (Math.random() - 0.5) * 0.4,
+                    alpha: Math.random() * 0.65 + 0.35
+                });
+            }
+        }
+
+        function triggerFestiveBurst() {
+            const colors = ['#0284c7', '#38bdf8', '#e11d48', '#ffffff', '#7dd3fc', '#0369a1'];
+            const originX = wheelStage.getBoundingClientRect().width / 2;
+            const originY = window.innerHeight / 2 - 30;
+
+            for (let i = 0; i < 130; i++) {
+                confetti.push({
+                    x: originX + (Math.random() - 0.5) * 200,
+                    y: originY,
+                    vx: (Math.random() - 0.5) * 16,
+                    vy: (Math.random() - 0.85) * 16,
+                    size: Math.random() * 8 + 4,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rot: Math.random() * 360,
+                    rotSpeed: (Math.random() - 0.5) * 12,
+                    gravity: 0.32 + Math.random() * 0.14,
+                    alpha: 1
+                });
+            }
+        }
+
+        function renderFxLoop() {
+            fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+
+            for (const s of snowflakes) {
+                s.x += s.vx;
+                s.y += s.vy;
+                if (s.y > fxCanvas.height) {
+                    s.y = -5;
+                    s.x = Math.random() * fxCanvas.width;
+                }
+                if (s.x > fxCanvas.width) s.x = 0;
+                if (s.x < 0) s.x = fxCanvas.width;
+
+                fxCtx.save();
+                fxCtx.beginPath();
+                fxCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                fxCtx.fillStyle = `rgba(255, 255, 255, ${s.alpha})`;
+                fxCtx.shadowColor = 'rgba(56, 189, 248, 0.55)';
+                fxCtx.shadowBlur = 4;
+                fxCtx.fill();
+                fxCtx.restore();
+            }
+
+            for (let i = confetti.length - 1; i >= 0; i--) {
+                const c = confetti[i];
+                c.x += c.vx;
+                c.y += c.vy;
+                c.vy += c.gravity;
+                c.vx *= 0.99;
+                c.rot += c.rotSpeed;
+                if (c.y > fxCanvas.height * 0.72) c.alpha -= 0.025;
+
+                if (c.alpha <= 0 || c.y > fxCanvas.height + 20) {
+                    confetti.splice(i, 1);
+                    continue;
+                }
+
+                fxCtx.save();
+                fxCtx.globalAlpha = Math.max(0, c.alpha);
+                fxCtx.translate(c.x, c.y);
+                fxCtx.rotate((c.rot * Math.PI) / 180);
+                fxCtx.fillStyle = c.color;
+                fxCtx.fillRect(-c.size / 2, -c.size / 2, c.size, c.size * 0.6);
+                fxCtx.restore();
+            }
+
+            requestAnimationFrame(renderFxLoop);
+        }
+
+        /**
+         * KEYBOARD SHORTCUTS & CLEAN INITIALIZATION
+         */
+        window.addEventListener('resize', () => {
+            resizeWheelCanvas();
+            fxCanvas.width = window.innerWidth;
+            fxCanvas.height = window.innerHeight;
+        });
+
+        window.addEventListener('keydown', (e) => {
+            const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
+            if (e.code === 'Space' && activeTag !== 'input' && activeTag !== 'textarea') {
+                e.preventDefault();
+                if (!winnerModal.classList.contains('hidden')) {
+                    keepWinnerAndContinue();
+                } else {
+                    triggerSpin();
+                }
+            }
+        });
+
+        function initializeApp() {
+            try {
+                initSnowflakes();
+                renderFxLoop();
+                syncItemsFromTextarea();
+                resizeWheelCanvas();
+            } catch (e) {
+                console.error('Initialization error:', e);
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', initializeApp);
+        if (document.readyState === 'complete' || document.readyState === 'interactive') {
+            initializeApp();
+        }
+    </script>
+</body>
+</html>

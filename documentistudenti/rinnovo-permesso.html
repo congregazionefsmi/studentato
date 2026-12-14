@@ -1,0 +1,2103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Permesso di Soggiorno Rinnovo – Motivo Religioso (Fiumicino)</title>
+
+  <style>
+    :root {
+      --bg-page: #fdf2f4;
+      --accent-mid: #e65c7a;
+      --accent-dark: #d9385a;
+      --accent-deep: #b82242;
+      --accent-soft: #ffe4ea;
+      --box-tint: #fff5f7;
+      --card-bg: #ffffff;
+      --border-subtle: #f5b8c6;
+      --ink-main: #2b0b12;
+      --ink-muted: #8f1d37;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--ink-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      margin: 0;
+      padding: 0 0 48px 0;
+      min-height: 100vh;
+      line-height: 1.45;
+    }
+
+    h1, h2, h3, .serif-heading {
+      font-family: Georgia, "Times New Roman", Times, serif;
+      margin: 0;
+    }
+
+    p, ul, ol {
+      margin: 0;
+    }
+
+    ul, ol {
+      padding-left: 0;
+      list-style: none;
+    }
+
+    /* Layout & Utility Classes (Zero External CSS/JS Dependencies) */
+    .max-w-6xl {
+      max-width: 72rem;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pt-4 { padding-top: 1rem; }
+    .pt-6 { padding-top: 1.5rem; }
+    .pb-2 { padding-bottom: 0.5rem; }
+
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-1\.5 { margin-top: 0.375rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-4 { margin-top: 1rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-3 { margin-bottom: 0.75rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .ml-1 { margin-left: 0.25rem; }
+
+    .space-y-2\.5 > * + * { margin-top: 0.625rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-6 > * + * { margin-top: 1.5rem; }
+    .space-y-8 > * + * { margin-top: 2rem; }
+
+    .hidden { display: none !important; }
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .flex-1 { flex: 1 1 0%; }
+    .flex-shrink-0 { flex-shrink: 0; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-start { align-items: flex-start; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+
+    .grid { display: grid; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+
+    @media (min-width: 640px) {
+      .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+      .sm\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+      .sm\:w-64 { width: 16rem; }
+      .sm\:p-6 { padding: 1.5rem; }
+    }
+
+    @media (min-width: 768px) {
+      .md\:flex-row { flex-direction: row; }
+      .md\:items-center { align-items: center; }
+      .md\:justify-between { justify-content: space-between; }
+      .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .md\:col-span-2 { grid-column: span 2 / span 2; }
+    }
+
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .lg\:col-span-2 { grid-column: span 2 / span 2; }
+      .lg\:col-span-3 { grid-column: span 3 / span 3; }
+    }
+
+    /* Sticky Top Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border-subtle);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 768px) {
+      .header-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .badge-soft {
+      display: inline-block;
+      padding: 0.125rem 0.625rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-radius: 9999px;
+      background-color: var(--accent-soft);
+      color: #c92a4a;
+    }
+
+    .badge-rose {
+      display: inline-block;
+      padding: 0.125rem 0.625rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-radius: 9999px;
+      background-color: rgba(217, 56, 90, 0.15);
+      color: var(--accent-deep);
+    }
+
+    .header-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink-main);
+      margin-top: 0.25rem;
+    }
+
+    @media (min-width: 640px) {
+      .header-title {
+        font-size: 1.5rem;
+      }
+    }
+
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 auto;
+    }
+
+    @media (min-width: 640px) {
+      .search-wrap {
+        flex: 0 0 auto;
+        width: 16rem;
+      }
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.5rem 2rem 0.5rem 0.75rem;
+      font-size: 0.875rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--box-tint);
+      color: var(--ink-main);
+      font-family: inherit;
+    }
+
+    .search-input::placeholder {
+      color: #9c5a69;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent-dark);
+      background-color: #ffffff;
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      right: 0.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 1.25rem;
+      height: 1.25rem;
+      border-radius: 9999px;
+      background-color: var(--accent-dark);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .clear-search-btn:hover {
+      background-color: var(--accent-deep);
+    }
+
+    .btn-outline {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border-subtle);
+      background-color: #ffffff;
+      color: #c92a4a;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--box-tint);
+    }
+
+    .btn-primary {
+      padding: 0.5rem 0.875rem;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      border-radius: 0.5rem;
+      border: none;
+      background-color: var(--accent-dark);
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+      transition: background-color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      font-family: inherit;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-deep);
+    }
+
+    .print-icon {
+      width: 1rem;
+      height: 1rem;
+      flex-shrink: 0;
+    }
+
+    /* Cards & Sections */
+    .card {
+      background-color: var(--card-bg);
+      border-radius: 0.75rem;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    }
+
+    .card-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--accent-soft);
+      padding-bottom: 0.625rem;
+      margin-bottom: 0.75rem;
+      gap: 0.5rem;
+    }
+
+    .card-title-accent {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #c92a4a;
+    }
+
+    .step-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.125rem 0.5rem;
+      border-radius: 0.25rem;
+      background-color: var(--box-tint);
+      color: var(--accent-dark);
+      border: 1px solid var(--border-subtle);
+      white-space: nowrap;
+    }
+
+    .important-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.125rem 0.5rem;
+      border-radius: 0.25rem;
+      background-color: var(--accent-soft);
+      color: #c92a4a;
+      white-space: nowrap;
+    }
+
+    .tip-box {
+      margin-top: 1rem;
+      padding: 0.75rem;
+      border-radius: 0.5rem;
+      background-color: var(--box-tint);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .note-box {
+      margin-top: 0.5rem;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      background-color: var(--box-tint);
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.25rem;
+      padding: 0.375rem 0.625rem;
+    }
+
+    .warn-box {
+      margin-top: 0.5rem;
+      font-size: 0.75rem;
+      color: #92400e;
+      background-color: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 0.25rem;
+      padding: 0.375rem 0.625rem;
+    }
+
+    .step-num-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      border-radius: 9999px;
+      background-color: var(--accent-dark);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Modulo 1 Banner */
+    .modulo-section {
+      background-color: #ffffff;
+      border-radius: 1rem;
+      border: 2px solid var(--accent-dark);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+
+    .modulo-banner {
+      background: linear-gradient(90deg, #c92a4a 0%, var(--accent-mid) 100%);
+      color: #ffffff;
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    @media (min-width: 768px) {
+      .modulo-banner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .modulo-kicker {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.9);
+      display: block;
+    }
+
+    .modulo-heading {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.025em;
+      margin-top: 0.125rem;
+    }
+
+    .questore-card {
+      background-color: var(--box-tint);
+      color: var(--ink-main);
+      border-radius: 0.75rem;
+      padding: 0.75rem 1rem;
+      border: 2px solid var(--accent-dark);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .section-divider {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 2px solid var(--accent-dark);
+      padding-bottom: 0.375rem;
+    }
+
+    .section-badge {
+      padding: 0.25rem 0.75rem;
+      border-radius: 0.375rem;
+      background-color: var(--accent-dark);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.875rem;
+      letter-spacing: 0.025em;
+    }
+
+    .section-subtitle {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    /* Character Box Grids */
+    .char-grid {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 2px;
+      align-items: center;
+      max-width: 100%;
+    }
+
+    .char-box {
+      width: 25px;
+      height: 29px;
+      border: 1.5px solid #d9385a;
+      background-color: var(--box-tint);
+      color: #0a0a0a;
+      font-family: "Courier New", Courier, monospace;
+      font-weight: 800;
+      font-size: 15px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-transform: uppercase;
+      border-radius: 2px;
+      user-select: none;
+      box-sizing: border-box;
+      flex-shrink: 0;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .char-box.fixed-val {
+      background-color: #fff5f7;
+      border-color: #d9385a;
+      color: #000000;
+    }
+
+    .char-box.editable-box {
+      cursor: text;
+      background-color: #ffffff;
+      border-color: #d9385a;
+    }
+
+    .char-grid-wrapper:focus-within .char-box.editable-box {
+      border-color: #b82242;
+      background-color: #fff9fa;
+      box-shadow: 0 0 0 1px rgba(217, 56, 90, 0.3);
+    }
+
+    .char-box.active-caret {
+      border-color: #9f1239 !important;
+      background-color: #ffe4ea !important;
+    }
+
+    .slash-sep {
+      font-family: "Courier New", Courier, monospace;
+      font-weight: 800;
+      font-size: 18px;
+      color: #d9385a;
+      padding: 0 3px;
+    }
+
+    .hidden-input-overlay {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+      width: 1px;
+      height: 1px;
+    }
+
+    .doc-check {
+      accent-color: #d9385a;
+      width: 17px;
+      height: 17px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .doc-item input:checked + span {
+      text-decoration: line-through;
+      color: #7a525b;
+    }
+
+    .mod-field {
+      border: 1px solid #f4c2ce;
+      background-color: #fffafb;
+      border-radius: 6px;
+      padding: 10px 12px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .mod-field:hover {
+      border-color: #d9385a;
+    }
+
+    .field-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.375rem;
+      gap: 0.5rem;
+    }
+
+    .field-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--ink-main);
+    }
+
+    .field-hint {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      color: #c92a4a;
+    }
+
+    .field-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      height: 22px;
+      padding: 0 6px;
+      background-color: #d9385a;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 3px;
+      margin-right: 6px;
+    }
+
+    .search-hidden {
+      display: none !important;
+    }
+
+    /* Counter & Toggle Controls */
+    .counter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      background-color: var(--box-tint);
+      border: 1px solid var(--border-subtle);
+      border-radius: 0.25rem;
+      padding: 0.125rem 0.5rem;
+    }
+
+    .counter-btn {
+      width: 1.25rem;
+      height: 1.25rem;
+      border-radius: 0.25rem;
+      background-color: var(--accent-dark);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.75rem;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .counter-btn:hover {
+      background-color: var(--accent-deep);
+    }
+
+    .counter-val {
+      font-size: 0.75rem;
+      font-weight: 700;
+      font-family: "Courier New", Courier, monospace;
+      padding: 0 0.25rem;
+      color: var(--ink-main);
+    }
+
+    .auth-btn-active {
+      padding: 0.125rem 0.5rem;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      border-radius: 0.25rem;
+      background-color: var(--accent-dark);
+      color: #ffffff;
+      border: 1px solid var(--accent-dark);
+      cursor: pointer;
+    }
+
+    .auth-btn-inactive {
+      padding: 0.125rem 0.5rem;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      border-radius: 0.25rem;
+      background-color: var(--box-tint);
+      color: #c92a4a;
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+    }
+
+    .sez8-panel {
+      border-radius: 0.75rem;
+      border: 2px solid var(--accent-dark);
+      background-color: var(--box-tint);
+      padding: 1rem;
+    }
+
+    .sez8-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--accent-dark);
+      border-radius: 0;
+      padding: 0.5rem 0.25rem;
+      font-size: 0.875rem;
+      color: var(--ink-main);
+      font-family: inherit;
+    }
+
+    .sez8-input:focus {
+      outline: none;
+      border-bottom-width: 2px;
+    }
+
+    /* Postal receipt table */
+    .postal-section {
+      background-color: #ffffff;
+      border-radius: 1rem;
+      border: 2px solid #64748b;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+
+    .postal-banner {
+      background-color: #e2e8f0;
+      border-bottom: 2px solid #64748b;
+      padding: 1rem 1.25rem;
+      text-align: center;
+      color: #172033;
+    }
+
+    .postal-table {
+      width: 100%;
+      border-collapse: collapse;
+      color: #222;
+      font-family: Arial, sans-serif;
+    }
+
+    .postal-table td {
+      border: 1px solid #555;
+      padding: 10px;
+      vertical-align: middle;
+    }
+
+    .postal-label {
+      font-size: 11px;
+      font-weight: bold;
+      margin-bottom: 7px;
+      text-transform: uppercase;
+    }
+
+    /* Yellow kit envelope table */
+    .yellow-section {
+      background-color: #fffdf0;
+      border-radius: 1rem;
+      border: 2px solid #d6a900;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+
+    .yellow-banner {
+      background-color: #ffdf35;
+      border-bottom: 2px solid #d6a900;
+      padding: 1rem 1.25rem;
+      text-align: center;
+      color: #3f3100;
+    }
+
+    .yellow-kit-table {
+      width: 100%;
+      border-collapse: collapse;
+      color: #332900;
+      background: #fffde7;
+      font-family: Arial, sans-serif;
+    }
+
+    .yellow-kit-table td {
+      border: 2px solid #d6a900;
+      padding: 12px;
+      vertical-align: middle;
+    }
+
+    .yellow-label {
+      font-size: 11px;
+      font-weight: bold;
+      margin-bottom: 7px;
+      text-transform: uppercase;
+    }
+
+    .yellow-boxes {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 3px;
+    }
+
+    .yellow-boxes span {
+      display: inline-flex;
+      width: 27px;
+      height: 31px;
+      border: 1.5px solid #d6a900;
+      background: #fff9c4;
+      align-items: center;
+      justify-content: center;
+      font-family: "Courier New", monospace;
+      font-size: 15px;
+      font-weight: bold;
+      box-sizing: border-box;
+    }
+
+    .yellow-line {
+      height: 35px;
+      border-bottom: 2px solid #d6a900;
+      display: flex;
+      align-items: center;
+      padding-left: 5px;
+      font-family: "Courier New", monospace;
+      font-weight: bold;
+      letter-spacing: 3px;
+    }
+
+    .print-header-banner {
+      display: none;
+    }
+
+    @media print {
+      body {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        padding-bottom: 0;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-header-banner {
+        display: block;
+        padding: 1rem 1rem 0.5rem 1rem;
+        border-bottom: 2px solid #d9385a;
+        margin-bottom: 1rem;
+      }
+
+      .print-flat {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+
+      .char-box {
+        width: 22px;
+        height: 25px;
+        font-size: 13px;
+        border: 1.5px solid #d9385a !important;
+        color: #000000 !important;
+        background-color: #fff5f7 !important;
+      }
+
+      .field-num {
+        background-color: #d9385a !important;
+        color: #ffffff !important;
+      }
+
+      .yellow-kit-table,
+      .yellow-kit-table td,
+      .yellow-boxes span {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .char-box {
+        width: 22px;
+        height: 26px;
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOP HEADER -->
+  <header class="site-header no-print">
+    <div class="max-w-6xl px-4 py-3 header-inner">
+
+      <div>
+        <div class="badge-row">
+          <span class="badge-soft">
+            Fiumicino &bull; Questura di Roma
+          </span>
+
+          <span class="badge-rose">
+            Motivo Religioso
+          </span>
+        </div>
+
+        <h1 class="header-title">
+          Permesso di Soggiorno &ndash; RINNOVO Guide &amp; Modulo 1 Grid
+        </h1>
+      </div>
+
+      <div class="header-controls">
+
+        <div class="search-wrap">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Filter field or item (e.g. 68, passport)..."
+            aria-label="Filter fields or checklist items"
+            class="search-input"
+          />
+
+          <button
+            type="button"
+            id="clearSearchBtn"
+            title="Clear filter"
+            aria-label="Clear filter"
+            class="clear-search-btn hidden"
+          >
+            &times;
+          </button>
+        </div>
+
+        <button
+          type="button"
+          id="resetValuesBtn"
+          title="Restore default example text"
+          class="btn-outline"
+        >
+          Reset Sample
+        </button>
+
+        <button
+          type="button"
+          onclick="window.print()"
+          class="btn-primary"
+        >
+          <svg class="print-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+          </svg>
+          Print / Save PDF
+        </button>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- PRINT TITLE -->
+  <div class="print-header-banner max-w-6xl">
+    <h1 class="sm:text-2xl" style="font-weight:700;color:#b82242;">
+      Permesso di Soggiorno RINNOVO &ndash; Motivo Religioso (Fiumicino / Roma)
+    </h1>
+    <p style="font-size:0.875rem;">Checklist &amp; Modulo 1 Visual Box Reference Sheet</p>
+  </div>
+
+  <main class="max-w-6xl px-4 pt-6 space-y-6">
+
+    <!-- TOP CHECKLIST -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-4" id="checklistSection">
+
+      <!-- CARD 1 -->
+      <div class="card p-5 print-flat searchable-card"
+           data-search="poste italiane photocopies passport codice fiscale dichiarazione tessera sanitaria health insurance 126.46 30 80.46 16 marca da bollo">
+
+        <div class="card-header-row">
+          <h2 class="card-title-accent">
+            Photocopies to prepare to submit at POSTE ITALIANE
+          </h2>
+          <span class="step-pill">
+            Step 1
+          </span>
+        </div>
+
+        <ul class="space-y-2.5" style="font-size:0.875rem;">
+
+          <li class="doc-item flex items-start gap-2.5">
+            <input type="checkbox" class="doc-check mt-0.5" id="chk1" />
+            <label for="chk1" style="cursor:pointer;user-select:none;"><span>Passport copy</span></label>
+          </li>
+
+          <li class="doc-item flex items-start gap-2.5">
+            <input type="checkbox" class="doc-check mt-0.5" id="chk2" />
+            <label for="chk2" style="cursor:pointer;user-select:none;"><span>Current Permesso di Soggiorno copy</span></label>
+          </li>
+
+          <li class="doc-item flex items-start gap-2.5">
+            <input type="checkbox" class="doc-check mt-0.5" id="chk3" />
+            <label for="chk3" style="cursor:pointer;user-select:none;"><span>Codice Fiscale copy</span></label>
+          </li>
+
+          <li class="doc-item flex items-start gap-2.5">
+            <input type="checkbox" class="doc-check mt-0.5" id="chk4" />
+            <label for="chk4" style="cursor:pointer;user-select:none;"><span>Dichiarazione from the Religious Entity/Congregation</span></label>
+          </li>
+
+          <li class="doc-item flex items-start gap-2.5">
+            <input type="checkbox" class="doc-check mt-0.5" id="chk5" />
+            <label for="chk5" style="cursor:pointer;user-select:none;"><span>Health Insurance / Tessera Sanitaria copy</span></label>
+          </li>
+
+          <li class="doc-item flex items-start gap-2.5 pt-2" style="border-top:1px dashed var(--border-subtle);">
+            <input type="checkbox" class="doc-check mt-0.5" id="chk6" />
+            <label for="chk6" style="cursor:pointer;user-select:none;font-weight:600;color:#b82242;">
+              <span>Prepare &euro;126.46 total (&euro;30.00 + &euro;80.46 + &euro;16.00 Marca da Bollo)</span>
+            </label>
+          </li>
+
+        </ul>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="card p-5 print-flat searchable-card"
+           data-search="biometrics day first appointment questura 4 passport photos original documents postal receipt ricevuta assicurata">
+
+        <div class="card-header-row">
+          <h2 class="card-title-accent">
+            On the biometrics day / first appointment
+          </h2>
+          <span class="step-pill">
+            Step 2
+          </span>
+        </div>
+
+        <ul class="space-y-3" style="font-size:0.875rem;">
+
+          <li class="doc-item flex items-start gap-2.5">
+            <input type="checkbox" class="doc-check mt-0.5" id="chk7" />
+            <label for="chk7" style="cursor:pointer;user-select:none;font-weight:500;"><span>4 passport photos</span></label>
+          </li>
+
+          <li class="doc-item flex items-start gap-2.5">
+            <input type="checkbox" class="doc-check mt-0.5" id="chk8" />
+            <label for="chk8" style="cursor:pointer;user-select:none;font-weight:500;">
+              <span>All original documents + Postal Receipt (<em>ricevuta assicurata</em>)</span>
+            </label>
+          </li>
+
+        </ul>
+
+        <div class="tip-box">
+          <strong>Tip:</strong> Carry your original <em>ricevuta assicurata</em> together with your passport and expiring permit at all times while waiting for the new card.
+        </div>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="card p-5 print-flat searchable-card"
+           data-search="how to sign black pen caps lock modulo 1 conti correnti postali ricevuta di accredito">
+
+        <div class="card-header-row">
+          <h2 class="card-title-accent">HOW TO SIGN</h2>
+          <span class="important-pill">
+            Important
+          </span>
+        </div>
+
+        <ol class="space-y-3" style="font-size:0.875rem;font-weight:500;color:var(--ink-main);">
+
+          <li class="flex items-start gap-2.5">
+            <span class="step-num-badge">1</span>
+            <span>Black pen and all <strong>CAPS LOCK</strong></span>
+          </li>
+
+          <li class="flex items-start gap-2.5">
+            <span class="step-num-badge">2</span>
+            <span>Maintain only the <strong>Modulo 1</strong> and <strong>Conti Correnti Postali - ricevuta di Accredito</strong></span>
+          </li>
+
+        </ol>
+
+        <div class="tip-box" style="color:#c92a4a;">
+          Click any editable field below (such as <strong>Cognome, Nome, Codice Fiscale, Passport, Email, Phone</strong>) to type your own details directly into the pink/red boxes.
+        </div>
+      </div>
+
+    </section>
+
+    <!-- MODULO 1 -->
+    <section class="modulo-section print-flat">
+
+      <div class="modulo-banner">
+
+        <div>
+          <span class="modulo-kicker">
+            Richiesta di Rinnovo del Permesso di Soggiorno
+          </span>
+
+          <h2 class="modulo-heading">
+            MODULO 1 &mdash; Character Box Reference
+          </h2>
+        </div>
+
+        <!-- QUESTORE -->
+        <div class="questore-card searchable-card"
+             data-search="al signore questore di roma sigla provincia rm">
+
+          <div style="font-size:0.875rem;font-weight:600;color:var(--ink-muted);">
+            Al Signore Questore di
+            <span style="display:inline-block;padding:0 0.25rem;font-family:'Courier New',Courier,monospace;font-weight:800;font-size:1rem;letter-spacing:0.1em;color:#0a0a0a;">ROMA</span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span style="font-size:0.75rem;font-weight:700;text-transform:uppercase;color:#c92a4a;">Sigla Provincia</span>
+            <div class="char-grid" data-fixed="RM" data-len="2"></div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-6 space-y-8">
+
+        <!-- SEZIONE 1 -->
+        <div class="space-y-3" id="sezione1">
+
+          <div class="section-divider">
+            <span class="section-badge">
+              SEZIONE 1
+            </span>
+            <span class="section-subtitle">
+              Dati della Richiesta e Generalit&agrave; Principali
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+
+            <!-- FIELD 5 -->
+            <div class="mod-field searchable-card" data-search="5 sigla provincia rm">
+              <div class="field-header">
+                <span class="field-label"><span class="field-num">5</span>Provincia</span>
+                <span class="field-hint">RM</span>
+              </div>
+              <div class="char-grid" data-fixed="RM" data-len="2"></div>
+            </div>
+
+            <!-- FIELD 9 -->
+            <div class="mod-field searchable-card" data-search="9 x rinnovo">
+              <div class="field-header">
+                <span class="field-label"><span class="field-num">9</span>Rinnovo (Mark X)</span>
+                <span class="field-hint">X</span>
+              </div>
+              <div class="char-grid" data-fixed="X" data-len="1"></div>
+            </div>
+
+            <!-- FIELD 3 -->
+            <div class="mod-field md:col-span-2 lg:col-span-3 searchable-card" data-search="3 cognome surname last name">
+              <div class="field-header flex-wrap">
+                <span class="field-label"><span class="field-num">3</span>COGNOME (Surname)</span>
+                <span class="field-hint no-print">Click boxes to type your surname</span>
+              </div>
+              <div class="char-grid-wrapper" data-editable="cognome" data-default="COGNOME" data-len="24"></div>
+            </div>
+
+            <!-- FIELD 4 -->
+            <div class="mod-field md:col-span-2 lg:col-span-3 searchable-card" data-search="4 nome given name first name">
+              <div class="field-header flex-wrap">
+                <span class="field-label"><span class="field-num">4</span>NOME (First &amp; Middle Name)</span>
+                <span class="field-hint no-print">Click boxes to type your given name</span>
+              </div>
+              <div class="char-grid-wrapper" data-editable="nome" data-default="NOME" data-len="24"></div>
+            </div>
+
+            <!-- FIELD 6 -->
+            <div class="mod-field md:col-span-2 searchable-card" data-search="6 comune fiumicino">
+              <div class="field-header">
+                <span class="field-label"><span class="field-num">6</span>Comune</span>
+                <span class="field-hint">FIUMICINO</span>
+              </div>
+              <div class="char-grid" data-fixed="FIUMICINO" data-len="14"></div>
+            </div>
+
+            <!-- FIELD 14 -->
+            <div class="mod-field searchable-card" data-search="14 x">
+              <div class="field-header">
+                <span class="field-label"><span class="field-num">14</span>Mark X</span>
+                <span class="field-hint">X</span>
+              </div>
+              <div class="char-grid" data-fixed="X" data-len="1"></div>
+            </div>
+
+            <!-- FIELD 16 -->
+            <div class="mod-field searchable-card" data-search="16 20 motivi religiosi">
+              <div class="field-header">
+                <span class="field-label"><span class="field-num">16</span>Codice Motivo</span>
+                <span class="field-hint">20 (for Motivi Religiosi)</span>
+              </div>
+              <div class="char-grid" data-fixed="20" data-len="2"></div>
+            </div>
+
+            <!-- FIELD 18 -->
+            <div class="mod-field searchable-card" data-search="18 numero permesso permit number">
+              <div class="field-header">
+                <span class="field-label"><span class="field-num">18</span>NUMERO PERMESSO</span>
+                <span class="field-hint no-print">Editable sample</span>
+              </div>
+              <div class="char-grid-wrapper" data-editable="permesso_sample" data-default="IT2026001234567" data-len="15"></div>
+            </div>
+
+            <!-- FIELD 19 -->
+            <div class="mod-field searchable-card" data-search="19 20 motivi religiosi">
+              <div class="field-header">
+                <span class="field-label"><span class="field-num">19</span>Codice Motivo</span>
+                <span class="field-hint">20 (for Motivi Religiosi)</span>
+              </div>
+              <div class="char-grid" data-fixed="20" data-len="2"></div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- SEZIONE 2 -->
+        <div class="space-y-3" id="sezione2">
+
+          <div class="section-divider">
+            <span class="section-badge">
+              SEZIONE 2
+            </span>
+            <span class="section-subtitle">
+              Documentazione Allegata, Data e Firma
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+
+            <!-- FIELD 22 -->
+            <div class="mod-field searchable-card" data-search="22 01">
+              <div class="field-header">
+                <span class="field-label"><span class="field-num">22</span>Codice</span>
+                <span class="field-hint">01</span>
+              </div>
+              <div class="char-grid" data-fixed="01" data-len="2"></div>
+            </div>
+
+            <!-- FIELD 23 -->
+            <div class="mod-field searchable-card" data-search="23 x">
+              <div class="field-header">
+                <span class="field-label"><span class="field-num">23</span>Mark X</span>
+                <span class="field-hint">X</span>
+              </div>
+              <div class="char-grid" data-fixed="X" data-len="1"></div>
+            </div>
+
+            <!-- FIELD 25 -->
+            <div class="mod-field searchable-card" data-search="25 8 modulo 1 total number of photocopies">
+              <div class="field-header">
+                <span class="field-label"><span class="field-num">25</span>Totale Fogli</span>
+                <span class="field-hint">8 + photocopies</span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <div class="char-grid" id="fogliTotalGrid" data-fixed="08" data-len="2"></div>
+
+                <div class="counter-pill no-print">
+                  <span style="font-size:0.6875rem;font-weight:600;color:var(--ink-muted);">Copies:</span>
+
+                  <button type="button" id="decCopiesBtn" class="counter-btn">-</button>
+
+                  <span id="copiesCountLabel" class="counter-val">0</span>
+
+                  <button type="button" id="incCopiesBtn" class="counter-btn">+</button>
+                </div>
+              </div>
+
+              <p class="mt-1.5" style="font-size:0.6875rem;color:var(--ink-muted);">
+                <strong>8</strong> (Modulo 1) + (total number of photocopies)
+              </p>
+            </div>
+
+            <!-- FIELD 28 -->
+            <div class="mod-field md:col-span-2 searchable-card" data-search="28 date of submission dd mm yyyy">
+              <div class="field-header">
+                <span class="field-label"><span class="field-num">28</span>Date of Submission</span>
+                <span class="field-hint no-print">DD / MM / YYYY</span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1">
+                <div class="char-grid-wrapper" data-editable="sub_dd" data-default="DD" data-len="2"></div>
+                <span class="slash-sep">/</span>
+                <div class="char-grid-wrapper" data-editable="sub_mm" data-default="MM" data-len="2"></div>
+                <span class="slash-sep">/</span>
+                <div class="char-grid-wrapper" data-editable="sub_yyyy" data-default="YYYY" data-len="4"></div>
+              </div>
+            </div>
+
+            <!-- FIELD 29 -->
+            <div class="mod-field searchable-card" data-search="29 sign firma">
+              <div class="field-header">
+                <span class="field-label"><span class="field-num">29</span>Sign</span>
+                <span class="field-hint">Signature</span>
+              </div>
+
+              <p class="mb-1" style="font-size:0.6875rem;font-weight:600;color:#111111;">
+                Sign inside the box in black ink &mdash; signature only, not over the printed name.
+              </p>
+
+              <div style="min-height:82px;border:1.5px solid #d9385a;border-radius:2px;background:#ffffff;"></div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- SEZIONE 3 -->
+        <div class="space-y-3" id="sezione3">
+
+          <div class="section-divider">
+            <span class="section-badge">
+              SEZIONE 3
+            </span>
+            <span class="section-subtitle">
+              Dati Anagrafici (Codice Fiscale, Nascita, Cittadinanza)
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+
+            <!-- FIELD 31 -->
+            <div class="mod-field md:col-span-2 lg:col-span-3 searchable-card" data-search="31 codice fiscale tax code">
+              <div class="field-header">
+                <span class="field-label"><span class="field-num">31</span>CODICE FISCALE (16 Characters)</span>
+                <span class="field-hint no-print">Click boxes to enter your 16-char Codice Fiscale</span>
+              </div>
+              <div class="char-grid-wrapper" data-editable="cf_sample" data-default="RSSMNL97A41Z216E" data-len="16"></div>
+            </div>
+
+            <!-- FIELD 32 -->
+            <div class="mod-field searchable-card" data-search="32 l single stato civile">
+              <div class="field-header">
+                <span class="field-label"><span class="field-num">32</span>Stato Civile</span>
+                <span class="field-hint">L (Single)</span>
+              </div>
+              <div class="char-grid" data-fixed="L" data-len="1"></div>
+            </div>
+
+            <!-- FIELD 33 -->
+            <div class="mod-field searchable-card" data-search="33 m male sesso">
+              <div class="field-header">
+                <span class="field-label"><span class="field-num">33</span>Sesso</span>
+                <span class="field-hint">M (Male)</span>
+              </div>
+              <div class="char-grid" data-fixed="M" data-len="1"></div>
+            </div>
+
+            <!-- FIELD 34 -->
+            <div class="mod-field searchable-card" data-search="34 birthday data di nascita dd mm yyyy">
+              <div class="field-header">
+                <span class="field-label"><span class="field-num">34</span>Birthday</span>
+                <span class="field-hint no-print">DD / MM / YYYY</span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1">
+                <div class="char-grid-wrapper" data-editable="bday_dd" data-default="DD" data-len="2"></div>
+                <span class="slash-sep">/</span>
+                <div class="char-grid-wrapper" data-editable="bday_mm" data-default="MM" data-len="2"></div>
+                <span class="slash-sep">/</span>
+                <div class="char-grid-wrapper" data-editable="bday_yyyy" data-default="YYYY" data-len="4"></div>
+              </div>
+            </div>
+
+            <!-- FIELD 35 -->
+            <div class="mod-field searchable-card" data-search="35 phl philippines stato nascita">
+              <div class="field-header">
+                <span class="field-label"><span class="field-num">35</span>Stato di Nascita</span>
+                <span class="field-hint">PHL (Philippines)</span>
+              </div>
+              <div class="char-grid" data-fixed="PHL" data-len="3"></div>
+            </div>
+
+            <!-- FIELD 36 -->
+            <div class="mod-field searchable-card" data-search="36 phl philippines cittadinanza">
+              <div class="field-header">
+                <span class="field-label"><span class="field-num">36</span>Cittadinanza</span>
+                <span class="field-hint">PHL (Philippines)</span>
+              </div>
+              <div class="char-grid" data-fixed="PHL" data-len="3"></div>
+            </div>
+
+            <!-- FIELD 38 -->
+            <div class="mod-field md:col-span-2 lg:col-span-3 searchable-card" data-search="38 city cag de oro city cagayan de oro city birth place">
+              <div class="field-header flex-wrap">
+                <span class="field-label"><span class="field-num">38</span>CITY (Place of Birth)</span>
+                <span class="field-hint no-print">Click boxes to edit city</span>
+              </div>
+
+              <div class="char-grid-wrapper" data-editable="birth_city" data-default="CAG DE ORO CITY" data-len="24"></div>
+
+              <p class="note-box">
+                <strong>Note:</strong> Check your passport copy &mdash; write <strong>only what is written</strong> on your passport (e.g., <strong>CAG DE ORO CITY</strong> for CAGAYAN DE ORO CITY).
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- SEZIONE 4 -->
+        <div class="space-y-3" id="sezione4">
+
+          <div class="section-divider">
+            <span class="section-badge">
+              SEZIONE 4
+            </span>
+            <span class="section-subtitle">
+              Estremi del Passaporto
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+
+            <!-- FIELD 40 -->
+            <div class="mod-field searchable-card" data-search="40 x passaporto">
+              <div class="field-header">
+                <span class="field-label"><span class="field-num">40</span>Passaporto (Mark X)</span>
+                <span class="field-hint">X</span>
+              </div>
+              <div class="char-grid" data-fixed="X" data-len="1"></div>
+            </div>
+
+            <!-- FIELD 44 -->
+            <div class="mod-field md:col-span-2 searchable-card" data-search="44 passport number numero passaporto">
+              <div class="field-header">
+                <span class="field-label"><span class="field-num">44</span>PASSPORT NUMBER</span>
+                <span class="field-hint no-print">Click boxes to enter passport no.</span>
+              </div>
+              <div class="char-grid-wrapper" data-editable="passport_no_sample" data-default="P1234567A" data-len="14"></div>
+            </div>
+
+            <!-- FIELD 45 -->
+            <div class="mod-field md:col-span-2 searchable-card" data-search="45 expiration date scadenza passaporto dd mm yyyy">
+              <div class="field-header">
+                <span class="field-label"><span class="field-num">45</span>Expiration Date</span>
+                <span class="field-hint no-print">DD / MM / YYYY</span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1">
+                <div class="char-grid-wrapper" data-editable="pass_dd" data-default="DD" data-len="2"></div>
+                <span class="slash-sep">/</span>
+                <div class="char-grid-wrapper" data-editable="pass_mm" data-default="MM" data-len="2"></div>
+                <span class="slash-sep">/</span>
+                <div class="char-grid-wrapper" data-editable="pass_yyyy" data-default="YYYY" data-len="4"></div>
+              </div>
+            </div>
+
+            <!-- FIELD 46 -->
+            <div class="mod-field searchable-card" data-search="46 01 government 02 embassy rilasciato da">
+              <div class="field-header">
+                <span class="field-label"><span class="field-num">46</span>Rilasciato da</span>
+
+                <div class="flex items-center gap-1 no-print">
+                  <button type="button" id="btnAuth01" class="auth-btn-active">01</button>
+                  <button type="button" id="btnAuth02" class="auth-btn-inactive">02</button>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2.5">
+                <div class="char-grid" id="authCodeGrid" data-fixed="01" data-len="2"></div>
+                <span id="authCodeDesc" style="font-size:0.75rem;font-weight:600;color:var(--ink-main);">
+                  <strong>01</strong> (from the GOVERNMENT)
+                </span>
+              </div>
+
+              <p class="mt-1.5" style="font-size:0.6875rem;color:var(--ink-muted);">
+                <strong>01</strong> (from the GOVERNMENT) or <strong>02</strong> (if from the EMBASSY)
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- SEZIONE 7 -->
+        <div class="space-y-3" id="sezione7">
+
+          <div class="section-divider">
+            <span class="section-badge">
+              SEZIONE 7
+            </span>
+            <span class="section-subtitle">
+              Residenza / Domicilio a Fiumicino e Contatti
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+
+            <!-- FIELD 66 -->
+            <div class="mod-field searchable-card" data-search="66 rm provincia">
+              <div class="field-header">
+                <span class="field-label"><span class="field-num">66</span>Provincia</span>
+                <span class="field-hint">RM</span>
+              </div>
+              <div class="char-grid" data-fixed="RM" data-len="2"></div>
+            </div>
+
+            <!-- FIELD 67 -->
+            <div class="mod-field searchable-card" data-search="67 fiumicino comune">
+              <div class="field-header">
+                <span class="field-label"><span class="field-num">67</span>Comune</span>
+                <span class="field-hint">FIUMICINO</span>
+              </div>
+              <div class="char-grid" data-fixed="FIUMICINO" data-len="12"></div>
+            </div>
+
+            <!-- FIELD 72 -->
+            <div class="mod-field searchable-card" data-search="72 00054 cap fiumicino">
+              <div class="field-header">
+                <span class="field-label"><span class="field-num">72</span>CAP (Postal Code)</span>
+                <span class="field-hint">00054 (Fiumicino)</span>
+              </div>
+              <div class="char-grid" data-fixed="00054" data-len="5"></div>
+            </div>
+
+            <!-- FIELD 68 -->
+            <div class="mod-field md:col-span-2 lg:col-span-2 searchable-card" data-search="68 via del casale di santa lucia address">
+              <div class="field-header">
+                <span class="field-label"><span class="field-num">68</span>Indirizzo (Street Address)</span>
+                <span class="field-hint">VIA DEL CASALE DI SANTA LUCIA</span>
+              </div>
+              <div class="char-grid" data-fixed="VIA DEL CASALE DI SANTA LUCIA" data-len="29"></div>
+            </div>
+
+            <!-- FIELD 69 -->
+            <div class="mod-field searchable-card" data-search="69 48 37 comune di fiumicino numero civico">
+              <div class="field-header">
+                <span class="field-label"><span class="field-num">69</span>Numero Civico</span>
+                <span class="field-hint">48</span>
+              </div>
+              <div class="char-grid" data-fixed="48" data-len="4"></div>
+
+              <p class="warn-box">
+                <strong>Important:</strong> Do <strong>not</strong> use 37 because <strong>48</strong> is the official address according to the <strong>COMUNE di FIUMICINO</strong>.
+              </p>
+            </div>
+
+            <!-- FIELD 73 -->
+            <div class="mod-field md:col-span-2 lg:col-span-3 searchable-card" data-search="73 email putyour-email@yourmail.com">
+              <div class="field-header">
+                <span class="field-label"><span class="field-num">73</span>Email Address</span>
+                <span class="field-hint no-print">Click boxes to enter your email</span>
+              </div>
+              <div class="char-grid-wrapper" data-editable="email" data-default="PUTYOUR-EMAIL@YOURMAIL.COM" data-len="30"></div>
+            </div>
+
+            <!-- FIELD 75 -->
+            <div class="mod-field md:col-span-2 lg:col-span-3 searchable-card" data-search="75 phone +39 3781234567 cellulare">
+              <div class="field-header">
+                <span class="field-label"><span class="field-num">75</span>Telephone / Mobile (+39)</span>
+                <span class="field-hint no-print">Click boxes to enter your mobile number</span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1.5">
+                <div class="char-grid" data-fixed="+39" data-len="3"></div>
+                <span class="slash-sep">/</span>
+                <div class="char-grid-wrapper" data-editable="phone" data-default="3781234567" data-len="12"></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- SEZIONE 8 -->
+        <div class="space-y-3 searchable-card" id="sezione8"
+             data-search="sezione 8 outside fiumicino oristano cagliari current address">
+
+          <div class="section-divider justify-between">
+
+            <div class="flex items-center gap-2">
+              <span class="section-badge">
+                SEZIONE 8
+              </span>
+
+              <span class="section-subtitle">
+                Recapito Alternativo (Solo se fuori Fiumicino)
+              </span>
+            </div>
+
+            <button type="button" id="toggleSez8Btn" class="btn-outline no-print">
+              Hide / Show Boxes
+            </button>
+          </div>
+
+          <div class="sez8-panel space-y-3">
+
+            <div class="flex items-start gap-2.5">
+              <span style="padding:0.125rem 0.5rem;border-radius:0.25rem;background:var(--accent-dark);color:#ffffff;font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;margin-top:0.125rem;">
+                Note
+              </span>
+
+              <p style="font-size:0.875rem;font-weight:700;color:var(--ink-main);">
+                ONLY ANSWER IF YOU ARE OUTSIDE FIUMICINO
+
+                <span style="display:block;font-weight:400;font-size:0.8125rem;color:var(--ink-muted);margin-top:0.125rem;">
+                  (Put current address you are residing outside Fiumicino, e.g., ORISTANO / CAGLIARI etc.)
+                </span>
+              </p>
+            </div>
+
+            <div id="sez8FieldsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+
+              <div class="card p-3">
+                <span style="display:block;font-size:0.75rem;font-weight:700;color:#c92a4a;margin-bottom:0.375rem;">
+                  Comune / Citt&agrave; (Optional)
+                </span>
+
+                <input type="text" id="sez8CityInput" maxlength="40"
+                  autocomplete="address-level2" aria-label="Comune / Città"
+                  class="sez8-input" />
+              </div>
+
+              <div class="card p-3">
+                <span style="display:block;font-size:0.75rem;font-weight:700;color:#c92a4a;margin-bottom:0.375rem;">
+                  Indirizzo / Via e N. Civico (Optional)
+                </span>
+
+                <input type="text" id="sez8AddressInput" maxlength="80"
+                  autocomplete="street-address" aria-label="Indirizzo / Via e N. Civico"
+                  class="sez8-input" />
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================
+         CONTI CORRENTI POSTALI - RICEVUTA DI ACCREDITO
+    ====================================================== -->
+
+    <section id="ricevutaAccredito"
+      class="postal-section print-flat searchable-card"
+      data-search="conti correnti postali ricevuta accredito euro 80,46 importo lettere eseguito da residenti via piazza cap localita fiumicino">
+
+      <div class="postal-banner">
+        <h2 style="font-size:1.125rem;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;font-family:Arial,sans-serif;">
+          CONTI CORRENTI POSTALI
+        </h2>
+        <p style="font-size:0.875rem;font-weight:700;margin-top:0.25rem;">
+          Ricevuta di Accredito
+        </p>
+      </div>
+
+      <div class="p-4 sm:p-6">
+
+        <table class="postal-table">
+          <tbody>
+
+            <!-- EURO -->
+            <tr>
+              <td colspan="2">
+                <div class="postal-label">di EURO</div>
+
+                <div class="flex items-center gap-2 flex-wrap">
+
+                  <div class="char-grid" data-fixed="00000080" data-len="8"></div>
+
+                  <span style="font-weight:700;font-size:1.125rem;">,</span>
+
+                  <div class="char-grid" data-fixed="46" data-len="2"></div>
+
+                  <span style="font-size:0.75rem;color:#64748b;" class="ml-1">(80,46)</span>
+                </div>
+              </td>
+            </tr>
+
+            <!-- AMOUNT IN WORDS -->
+            <tr>
+              <td colspan="2">
+                <div class="postal-label">IMPORTO IN LETTERE</div>
+                <div style="font-family:'Courier New',Courier,monospace;font-weight:700;letter-spacing:0.05em;">
+                  OTTANTA / 46
+                </div>
+              </td>
+            </tr>
+
+            <!-- EXECUTED BY -->
+            <tr>
+              <td colspan="2">
+                <div class="postal-label">ESEGUITO DA</div>
+
+                <div class="char-grid-wrapper"
+                  data-editable="postal_eseguito"
+                  data-default="COGNOME NOME"
+                  data-len="30">
+                </div>
+              </td>
+            </tr>
+
+            <!-- RESIDENT AT -->
+            <tr>
+              <td colspan="2">
+                <div class="postal-label">RESIDENTI IN VIA - PIAZZA</div>
+
+                <div class="char-grid-wrapper"
+                  data-editable="postal_via"
+                  data-default="DEL CASALE DI S.LUCIA"
+                  data-len="30">
+                </div>
+              </td>
+            </tr>
+
+            <!-- CAP AND LOCALITY -->
+            <tr>
+
+              <td style="width:40%;">
+                <div class="postal-label">CAP</div>
+                <div class="char-grid" data-fixed="00054" data-len="5"></div>
+              </td>
+
+              <td>
+                <div class="postal-label">LOCALITA'</div>
+                <div class="char-grid" data-fixed="FIUMICINO" data-len="9"></div>
+              </td>
+
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         YELLOW KIT ENVELOPE - QUESTURA ADDRESS
+    ====================================================== -->
+
+    <section id="bustaKitGialla"
+      class="yellow-section print-flat searchable-card"
+      data-search="yellow kit envelope questura roma cap 00193 via del mascherino localita roma provincia rm">
+
+      <div class="yellow-banner">
+        <h2 style="font-size:1.125rem;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;font-family:Arial,sans-serif;">
+          BUSTA KIT &mdash; INDIRIZZO QUESTURA
+        </h2>
+      </div>
+
+      <div class="p-4 sm:p-6">
+
+        <table class="yellow-kit-table">
+          <tbody>
+
+            <!-- QUESTURA -->
+            <tr>
+              <td colspan="2" style="background:#fff9c4;">
+                <strong>
+                  Al Signor Questura di
+                  <span style="font-weight:800;">ROMA</span>
+                </strong>
+              </td>
+            </tr>
+
+            <!-- CAP AND LOCALITY -->
+            <tr>
+
+              <td style="width:40%;">
+                <div class="yellow-label">CAP</div>
+
+                <div class="yellow-boxes">
+                  <span>0</span>
+                  <span>0</span>
+                  <span>1</span>
+                  <span>9</span>
+                  <span>3</span>
+                </div>
+
+                <p class="mt-2" style="font-size:11px;line-height:1.35;color:#725900;">
+                  *ROMA via del Mascherino
+                </p>
+              </td>
+
+              <td>
+                <div class="yellow-label">LOCALITA'</div>
+                <div class="yellow-line">ROMA</div>
+              </td>
+
+            </tr>
+
+            <!-- PROVINCE -->
+            <tr>
+              <td colspan="2">
+                <div class="yellow-label">PR</div>
+                <div class="yellow-line">RM</div>
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+
+    /* =========================================
+       RENDER FIXED CHARACTER BOXES
+    ========================================= */
+
+    function renderFixedGrids() {
+
+      const fixedGrids = document.querySelectorAll('.char-grid[data-fixed]');
+
+      fixedGrids.forEach((grid) => {
+
+        const text = (grid.getAttribute('data-fixed') || '').toUpperCase();
+        const len = parseInt(grid.getAttribute('data-len') || text.length, 10);
+
+        grid.innerHTML = '';
+
+        for (let i = 0; i < len; i++) {
+
+          const box = document.createElement('span');
+          box.className = 'char-box fixed-val';
+
+          const ch = text[i] || '';
+
+          box.textContent = ch === ' ' ? ' ' : ch;
+
+          grid.appendChild(box);
+        }
+      });
+    }
+
+
+    /* =========================================
+       EDITABLE CHARACTER BOXES
+    ========================================= */
+
+    function initEditableGrids() {
+
+      const wrappers = document.querySelectorAll('.char-grid-wrapper[data-editable]');
+
+      wrappers.forEach((wrapper) => {
+
+        const key = wrapper.getAttribute('data-editable');
+        const defaultVal = (wrapper.getAttribute('data-default') || '').toUpperCase();
+        const maxLen = parseInt(wrapper.getAttribute('data-len') || '20', 10);
+
+        const saved = localStorage.getItem('pds_rinnovo_' + key);
+        const initialValue = saved !== null ? saved : defaultVal;
+
+        wrapper.innerHTML = '';
+
+        const hiddenInput = document.createElement('input');
+
+        hiddenInput.type = 'text';
+        hiddenInput.maxLength = maxLen;
+        hiddenInput.value = initialValue;
+        hiddenInput.className = 'hidden-input-overlay';
+        hiddenInput.setAttribute('aria-label', key);
+
+        const boxRow = document.createElement('div');
+        boxRow.className = 'char-grid';
+
+        const boxes = [];
+
+        for (let i = 0; i < maxLen; i++) {
+
+          const box = document.createElement('span');
+
+          box.className = 'char-box editable-box';
+          box.setAttribute('data-idx', i);
+
+          boxRow.appendChild(box);
+          boxes.push(box);
+        }
+
+        function syncBoxes() {
+
+          const val = hiddenInput.value.toUpperCase();
+
+          if (hiddenInput.value !== val) {
+            hiddenInput.value = val;
+          }
+
+          localStorage.setItem('pds_rinnovo_' + key, val);
+
+          const isFocused = document.activeElement === hiddenInput;
+          const caretIdx = Math.min(val.length, maxLen - 1);
+
+          for (let i = 0; i < maxLen; i++) {
+
+            const ch = val[i] || '';
+
+            boxes[i].textContent = ch === ' ' ? ' ' : ch;
+
+            if (isFocused && i === caretIdx) {
+              boxes[i].classList.add('active-caret');
+            } else {
+              boxes[i].classList.remove('active-caret');
+            }
+          }
+        }
+
+        boxRow.addEventListener('click', () => {
+
+          hiddenInput.focus();
+
+          const end = hiddenInput.value.length;
+
+          hiddenInput.setSelectionRange(end, end);
+
+          syncBoxes();
+        });
+
+        hiddenInput.addEventListener('input', syncBoxes);
+        hiddenInput.addEventListener('focus', syncBoxes);
+        hiddenInput.addEventListener('blur', syncBoxes);
+        hiddenInput.addEventListener('keyup', syncBoxes);
+
+        wrapper.appendChild(hiddenInput);
+        wrapper.appendChild(boxRow);
+
+        syncBoxes();
+      });
+    }
+
+
+    /* =========================================
+       LIVE SEARCH FILTER
+    ========================================= */
+
+    function initSearchFilter() {
+
+      const searchInput = document.getElementById('searchInput');
+      const clearBtn = document.getElementById('clearSearchBtn');
+
+      const cards = document.querySelectorAll('.searchable-card');
+
+      function applyFilter() {
+
+        const query = searchInput.value.trim().toLowerCase();
+
+        if (query.length > 0) {
+          clearBtn.classList.remove('hidden');
+        } else {
+          clearBtn.classList.add('hidden');
+        }
+
+        cards.forEach((card) => {
+
+          const keywords = (card.getAttribute('data-search') || '').toLowerCase();
+          const textContent = card.textContent.toLowerCase();
+
+          if (!query || keywords.includes(query) || textContent.includes(query)) {
+            card.classList.remove('search-hidden');
+          } else {
+            card.classList.add('search-hidden');
+          }
+        });
+      }
+
+      searchInput.addEventListener('input', applyFilter);
+
+      clearBtn.addEventListener('click', () => {
+
+        searchInput.value = '';
+
+        applyFilter();
+
+        searchInput.focus();
+      });
+    }
+
+
+    /* =========================================
+       PHOTOCOPY COUNTER
+    ========================================= */
+
+    function initPhotocopyCounter() {
+
+      const decBtn = document.getElementById('decCopiesBtn');
+      const incBtn = document.getElementById('incCopiesBtn');
+      const countLabel = document.getElementById('copiesCountLabel');
+      const totalGrid = document.getElementById('fogliTotalGrid');
+
+      let copies = parseInt(localStorage.getItem('pds_rinnovo_copies') || '0', 10);
+
+      if (isNaN(copies) || copies < 0) copies = 0;
+
+      function updateTotalBoxes() {
+
+        const total = 8 + copies;
+
+        const formatted = total < 10 ? '0' + total : String(total);
+
+        countLabel.textContent = String(copies);
+
+        totalGrid.setAttribute('data-fixed', formatted);
+
+        renderFixedGrids();
+
+        localStorage.setItem('pds_rinnovo_copies', String(copies));
+      }
+
+      decBtn.addEventListener('click', () => {
+
+        if (copies > 0) {
+          copies--;
+          updateTotalBoxes();
+        }
+      });
+
+      incBtn.addEventListener('click', () => {
+
+        if (copies < 91) {
+          copies++;
+          updateTotalBoxes();
+        }
+      });
+
+      updateTotalBoxes();
+    }
+
+
+    /* =========================================
+       ISSUING AUTHORITY TOGGLE
+    ========================================= */
+
+    function initAuthorityToggle() {
+
+      const btn01 = document.getElementById('btnAuth01');
+      const btn02 = document.getElementById('btnAuth02');
+
+      const authGrid = document.getElementById('authCodeGrid');
+      const authDesc = document.getElementById('authCodeDesc');
+
+      function setAuth(code) {
+
+        authGrid.setAttribute('data-fixed', code);
+
+        renderFixedGrids();
+
+        if (code === '01') {
+
+          authDesc.innerHTML = '<strong>01</strong> (from the GOVERNMENT)';
+
+          btn01.className = 'auth-btn-active';
+
+          btn02.className = 'auth-btn-inactive';
+
+        } else {
+
+          authDesc.innerHTML = '<strong>02</strong> (if from the EMBASSY)';
+
+          btn02.className = 'auth-btn-active';
+
+          btn01.className = 'auth-btn-inactive';
+        }
+      }
+
+      btn01.addEventListener('click', () => setAuth('01'));
+      btn02.addEventListener('click', () => setAuth('02'));
+    }
+
+
+    /* =========================================
+       SEZIONE 8 HIDE / SHOW
+    ========================================= */
+
+    function initSezione8Toggle() {
+
+      const toggleBtn = document.getElementById('toggleSez8Btn');
+      const container = document.getElementById('sez8FieldsContainer');
+
+      toggleBtn.addEventListener('click', () => {
+        container.classList.toggle('hidden');
+      });
+    }
+
+
+    /* =========================================
+       RESET SAMPLE VALUES
+    ========================================= */
+
+    function initResetButton() {
+
+      const resetBtn = document.getElementById('resetValuesBtn');
+
+      resetBtn.addEventListener('click', () => {
+
+        const wrappers = document.querySelectorAll('.char-grid-wrapper[data-editable]');
+
+        wrappers.forEach((wrapper) => {
+
+          const key = wrapper.getAttribute('data-editable');
+
+          localStorage.removeItem('pds_rinnovo_' + key);
+        });
+
+        localStorage.removeItem('pds_rinnovo_copies');
+
+        const sez8City = document.getElementById('sez8CityInput');
+        const sez8Address = document.getElementById('sez8AddressInput');
+
+        if (sez8City) sez8City.value = '';
+        if (sez8Address) sez8Address.value = '';
+
+        initEditableGrids();
+        initPhotocopyCounter();
+      });
+    }
+
+
+    /* =========================================
+       INITIALIZE EVERYTHING
+    ========================================= */
+
+    window.addEventListener('DOMContentLoaded', () => {
+
+      renderFixedGrids();
+
+      initEditableGrids();
+
+      initPhotocopyCounter();
+
+      initAuthorityToggle();
+
+      initSezione8Toggle();
+
+      initSearchFilter();
+
+      initResetButton();
+
+    });
+
+  </script>
+
+</body>
+</html>
