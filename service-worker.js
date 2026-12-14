@@ -2,8 +2,8 @@
    PROJECT SERVICE WORKER
 ========================================== */
 
-const CACHE_PREFIX = "studentato1portal";
-const CACHE_VERSION = "2.0.14";
+const CACHE_PREFIX = "studentato";
+const CACHE_VERSION = "2.0.16";
 const CACHE_NAME = CACHE_PREFIX + "-v" + CACHE_VERSION;
 const UPDATE_CACHE_NAME = CACHE_NAME + "-update";
 const STAGING_CACHE_NAME = CACHE_NAME + "-staging";
@@ -43,6 +43,8 @@ const APP_FILES = [
     "archive/tombola/js/offline/manual.js",
     "archive/tombola/js/offline/number-table.js",
     "archive/tombola/js/player/player.js",
+    "archive/tombola/js/print-cards.js",
+    "archive/tombola/README.md",
     "archive/wheel/index.html",
     "cache-manager.css",
     "cache-manager.html",
@@ -715,12 +717,10 @@ const APP_FILES = [
     "dirittocanonico/canon.txt",
     "dirittocanonico/index.html",
     "documentistudenti/applica-permesso.html",
-    "documentistudenti/index - Copy.html",
     "documentistudenti/index.html",
     "documentistudenti/rinnovo-permesso.html",
     "icons/app-icon-192.png",
     "icons/app-icon-512.png",
-    "index 1.html",
     "index.html",
     "manifest.webmanifest",
     "offline.html"
