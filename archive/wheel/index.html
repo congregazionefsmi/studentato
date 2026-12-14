@@ -4,23 +4,35 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ruota della Fortuna di Natale — Studentato 1</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        /* Full-viewport locked stage layout with zero page scrollbars */
+        /* Base Reset & Offline System Fonts */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
         html, body {
             width: 100vw;
             height: 100vh;
             margin: 0;
             padding: 0;
             overflow: hidden;
-            font-family: 'Inter', sans-serif;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             background-color: #f0f9ff;
             color: #0f172a;
+            display: flex;
+            flex-direction: row;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        button, input, textarea {
+            font-family: inherit;
         }
 
         .font-festive {
-            font-family: 'Cinzel', serif;
+            font-family: Georgia, "Times New Roman", "Palatino Linotype", Palatino, serif;
         }
 
         /* Crisp Snow White & Frosted Light Blue Winter Christmas Background */
@@ -91,6 +103,17 @@
         .prize-banner {
             background: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(224, 242, 254, 0.95) 50%, rgba(255, 255, 255, 0.94) 100%);
             box-shadow: 0 10px 26px -5px rgba(14, 116, 144, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            border: 2px solid rgba(125, 211, 252, 0.8);
+            border-radius: 1rem;
+            padding: 0.5rem 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: all 0.15s ease;
+        }
+        .prize-banner:focus-within {
+            border-color: #0ea5e9;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.3), 0 10px 26px -5px rgba(14, 116, 144, 0.16);
         }
 
         /* Modal pop-in animation */
@@ -101,97 +124,742 @@
         .modal-animate {
             animation: popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
+
+        /* Utility Helpers */
+        .hidden { display: none !important; }
+        .flex { display: flex; }
+        .inline-flex { display: inline-flex; }
+        .pointer-events-none { pointer-events: none; }
+        .pointer-events-auto { pointer-events: auto; }
+        .truncate {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* FX Canvas */
+        #fxCanvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 50;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Left Main Stage */
+        .main-stage {
+            width: 68%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            padding: 0.75rem 1rem;
+            overflow: hidden;
+        }
+
+        /* Top String Lights */
+        .string-lights {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            pointer-events: none;
+            padding: 0.25rem 1.5rem 0;
+            opacity: 0.9;
+        }
+        .bulb {
+            width: 0.625rem;
+            height: 0.625rem;
+            border-radius: 9999px;
+            display: inline-block;
+        }
+        .bulb-sky { background-color: #38bdf8; box-shadow: 0 0 10px #38bdf8; }
+        .bulb-white { background-color: #ffffff; border: 1px solid #7dd3fc; box-shadow: 0 0 10px #bae6fd; }
+        .bulb-rose { background-color: #f43f5e; box-shadow: 0 0 10px #f43f5e; }
+        .bulb-cyan { background-color: #22d3ee; box-shadow: 0 0 10px #22d3ee; }
+
+        /* Header */
+        .stage-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            z-index: 10;
+            flex-shrink: 0;
+            padding-top: 0.5rem;
+        }
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            min-width: 0;
+        }
+        .header-emblem {
+            width: 2.25rem;
+            height: 2.25rem;
+            border-radius: 0.75rem;
+            background: linear-gradient(to bottom right, #0ea5e9, #2563eb, #06b6d4);
+            border: 1px solid #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 6px -1px rgba(14, 165, 233, 0.25);
+            flex-shrink: 0;
+            color: #ffffff;
+        }
+        .header-title {
+            font-size: 1rem;
+            font-weight: 900;
+            letter-spacing: 0.025em;
+            background: linear-gradient(to right, #0c4a6e, #1d4ed8, #0e7490);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .header-subtitle {
+            font-size: 11px;
+            color: #475569;
+            font-weight: 600;
+        }
+
+        .sound-btn {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.75rem;
+            background-color: rgba(255, 255, 255, 0.9);
+            border: 1px solid #bae6fd;
+            color: #0c4a6e;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            transition: background-color 0.15s ease;
+        }
+        .sound-btn:hover { background-color: #f0f9ff; }
+        .sound-label { display: none; }
+
+        /* Center Wheel Stage */
+        #wheelStage {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            margin: 0.25rem 0;
+            min-height: 0;
+            width: 100%;
+            overflow: hidden;
+        }
+        #wheelWrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #wheelCanvas {
+            display: block;
+            border-radius: 9999px;
+            cursor: pointer;
+        }
+        #centerSpinBtn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 4rem;
+            height: 4rem;
+            border-radius: 9999px;
+            background: linear-gradient(to bottom, #0ea5e9, #2563eb, #075985);
+            border: 4px solid #ffffff;
+            box-shadow: 0 0 24px rgba(14, 165, 233, 0.55);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-weight: 900;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            z-index: 20;
+            transition: transform 0.15s ease;
+        }
+        #centerSpinBtn:hover { transform: translate(-50%, -50%) scale(1.05); }
+        #centerSpinBtn:active { transform: translate(-50%, -50%) scale(0.95); }
+        .spin-btn-main {
+            font-size: 0.75rem;
+            color: #ffffff;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.25);
+        }
+        .spin-btn-sub {
+            font-size: 8px;
+            color: #e0f2fe;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* Bottom Prize Footer */
+        .stage-footer {
+            flex-shrink: 0;
+            z-index: 10;
+            width: 100%;
+            max-width: 56rem;
+            margin: 0 auto;
+        }
+        .prize-badge {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: #e0f2fe;
+            border: 1px solid #7dd3fc;
+            color: #0c4a6e;
+            padding: 0.375rem 0.75rem;
+            border-radius: 0.75rem;
+        }
+        .prize-badge-text {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            white-space: nowrap;
+        }
+        .prize-input-wrap {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+            min-width: 0;
+        }
+        #prizeInput {
+            width: 100%;
+            background: transparent;
+            border: none;
+            text-align: left;
+            font-size: 0.875rem;
+            font-weight: 900;
+            color: #082f49;
+            letter-spacing: -0.025em;
+            padding-right: 1.75rem;
+        }
+        #prizeInput::placeholder { color: #38bdf8; }
+        #prizeInput:focus { outline: none; }
+
+        /* Right Sidebar */
+        .sidebar {
+            width: 32%;
+            height: 100%;
+            flex-shrink: 0;
+            background: linear-gradient(to bottom, #ffffff, #f4faff, #e6f4fe);
+            border-left: 1px solid #bae6fd;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 0.875rem;
+            z-index: 20;
+            box-shadow: -8px 0 25px rgba(15, 23, 42, 0.08);
+            overflow: hidden;
+        }
+        .sidebar-top {
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .sidebar-title-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+        .sidebar-title {
+            font-size: 0.875rem;
+            font-weight: 800;
+            color: #1e293b;
+            letter-spacing: -0.025em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .status-dot {
+            width: 0.625rem;
+            height: 0.625rem;
+            border-radius: 9999px;
+            background-color: #0ea5e9;
+            display: inline-block;
+            box-shadow: 0 0 8px #0ea5e9;
+        }
+        #sidebarRemoveLastBtn {
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.25rem 0.625rem;
+            border-radius: 0.5rem;
+            background-color: #ffe4e6;
+            border: 1px solid #fda4af;
+            font-size: 11px;
+            font-weight: 700;
+            color: #9f1239;
+            cursor: pointer;
+            max-width: 175px;
+            transition: background-color 0.15s ease;
+        }
+        #sidebarRemoveLastBtn:hover { background-color: #fecdd3; }
+
+        .micro-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.375rem;
+        }
+        .btn-shuffle {
+            padding: 0.375rem 0.625rem;
+            border-radius: 0.75rem;
+            background-color: #ffffff;
+            border: 1px solid #bae6fd;
+            color: #0c4a6e;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+            cursor: pointer;
+            flex-shrink: 0;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+            transition: background-color 0.15s ease;
+        }
+        .btn-shuffle:hover { background-color: #f0f9ff; }
+
+        #restartRoundBtn {
+            padding: 0.375rem 0.75rem;
+            border-radius: 0.75rem;
+            background-color: #e0f2fe;
+            border: 1px solid #7dd3fc;
+            color: #082f49;
+            font-size: 0.75rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+            cursor: pointer;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+            transition: background-color 0.15s ease, opacity 0.15s ease;
+        }
+        #restartRoundBtn:hover:not(:disabled) { background-color: #bae6fd; }
+        #restartRoundBtn:disabled {
+            opacity: 0.45;
+            pointer-events: none;
+        }
+
+        /* Textarea Container */
+        .textarea-wrap {
+            flex: 1;
+            margin: 0.5rem 0;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+        }
+        #entriesTextarea {
+            width: 100%;
+            height: 100%;
+            background-color: #ffffff;
+            border: 2px solid #bae6fd;
+            border-radius: 1rem;
+            padding: 0.875rem;
+            font-size: 0.875rem;
+            color: #1e293b;
+            font-weight: 600;
+            line-height: 1.625;
+            resize: none;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        #entriesTextarea::placeholder { color: #94a3b8; }
+        #entriesTextarea:focus {
+            outline: none;
+            border-color: #0ea5e9;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05), 0 0 0 3px rgba(56, 189, 248, 0.2);
+        }
+
+        /* Excluded Chips Section */
+        #extractedSection {
+            flex-shrink: 0;
+            margin-bottom: 0.5rem;
+            background-color: rgba(224, 242, 254, 0.85);
+            border: 1px solid #7dd3fc;
+            border-radius: 0.75rem;
+            padding: 0.5rem;
+        }
+        .extracted-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #0c4a6e;
+            margin-bottom: 0.375rem;
+            padding: 0 0.125rem;
+        }
+        .extracted-reset-link {
+            background: none;
+            border: none;
+            color: #e11d48;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            text-decoration: underline;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .extracted-reset-link:hover { color: #be123c; }
+        #extractedChips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.25rem;
+            max-height: 4rem;
+            overflow-y: auto;
+            padding-right: 0.125rem;
+        }
+        .chip-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.125rem 0.5rem;
+            border-radius: 0.375rem;
+            background-color: #ffffff;
+            border: 1px solid #7dd3fc;
+            font-size: 11px;
+            color: #082f49;
+            cursor: pointer;
+            max-width: 100%;
+            box-shadow: 0 1px 1px rgba(0,0,0,0.03);
+            transition: all 0.15s ease;
+        }
+        .chip-btn:hover {
+            background-color: #0284c7;
+            color: #ffffff;
+        }
+        .chip-label {
+            text-decoration: line-through;
+            opacity: 0.75;
+            max-width: 145px;
+        }
+        .chip-plus {
+            color: #0284c7;
+            font-weight: 700;
+            font-size: 10px;
+            flex-shrink: 0;
+        }
+        .chip-btn:hover .chip-plus { color: #ffffff; }
+
+        /* Sidebar Bottom Controls */
+        .sidebar-bottom {
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            padding-top: 0.125rem;
+        }
+        .toggle-label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.75rem;
+            background-color: rgba(255, 255, 255, 0.9);
+            border: 1px solid #bae6fd;
+            cursor: pointer;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+            transition: border-color 0.15s ease;
+        }
+        .toggle-label:hover { border-color: #38bdf8; }
+        .toggle-text {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #334155;
+        }
+        #autoRemoveToggle {
+            width: 1rem;
+            height: 1rem;
+            border-radius: 0.25rem;
+            accent-color: #0284c7;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .main-spin-cta {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 1rem;
+            background: linear-gradient(to right, #0284c7, #2563eb, #0891b2);
+            color: #ffffff;
+            font-weight: 900;
+            font-size: 0.875rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 10px 15px -3px rgba(2, 132, 199, 0.25);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: transform 0.15s ease, filter 0.15s ease;
+        }
+        .main-spin-cta:hover { filter: brightness(1.07); }
+        .main-spin-cta:active { transform: scale(0.99); }
+
+        /* Winner Modal */
+        #winnerModal {
+            position: fixed;
+            inset: 0;
+            z-index: 40;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            background-color: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        .modal-card {
+            position: relative;
+            width: 100%;
+            max-width: 28rem;
+            background: linear-gradient(to bottom, #ffffff, #f0f9ff, #e0f2fe);
+            border: 2px solid #7dd3fc;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(2, 132, 199, 0.28);
+        }
+        .modal-star-badge {
+            width: 4rem;
+            height: 4rem;
+            margin: 0 auto 0.75rem;
+            border-radius: 1rem;
+            background: linear-gradient(to bottom right, #38bdf8, #2563eb, #06b6d4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 15px -3px rgba(14, 165, 233, 0.3);
+            border: 2px solid #ffffff;
+            color: #ffffff;
+        }
+        .modal-kicker {
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.22em;
+            color: #0369a1;
+        }
+        #modalWinnerName {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #0f172a;
+            letter-spacing: -0.025em;
+            word-break: break-word;
+            margin: 0.625rem 0;
+        }
+        .modal-prize-box {
+            margin: 0.75rem 0 1.5rem;
+            background-color: rgba(255, 255, 255, 0.9);
+            border: 1px solid #bae6fd;
+            border-radius: 1rem;
+            padding: 0.875rem;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+        }
+        .modal-prize-label {
+            display: block;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #0284c7;
+            margin-bottom: 0.25rem;
+        }
+        #modalPrizeDisplay {
+            font-size: 0.875rem;
+            font-weight: 800;
+            color: #1e293b;
+            word-break: break-word;
+        }
+        .modal-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.625rem;
+        }
+        #modalRemoveBtn {
+            width: 100%;
+            padding: 0.875rem 1.25rem;
+            border-radius: 1rem;
+            background: linear-gradient(to right, #e11d48, #dc2626);
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 0.875rem;
+            border: 1px solid #fecdd3;
+            box-shadow: 0 10px 15px -3px rgba(225, 29, 72, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: transform 0.15s ease, filter 0.15s ease, opacity 0.15s ease;
+        }
+        #modalRemoveBtn:hover:not(:disabled) { filter: brightness(1.07); }
+        #modalRemoveBtn:active:not(:disabled) { transform: scale(0.98); }
+        #modalRemoveBtn:disabled {
+            opacity: 0.55;
+            pointer-events: none;
+        }
+        .modal-keep-btn {
+            width: 100%;
+            padding: 0.75rem 1.25rem;
+            border-radius: 1rem;
+            background-color: #ffffff;
+            border: 1px solid #7dd3fc;
+            color: #0c4a6e;
+            font-weight: 700;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+        .modal-keep-btn:hover { background-color: #e0f2fe; }
+
+        /* Responsive Breakpoints matching original sm / lg / xl */
+        @media (min-width: 640px) {
+            .header-title { font-size: 1.125rem; }
+            .sound-label { display: inline; }
+            #centerSpinBtn { width: 5rem; height: 5rem; }
+            .spin-btn-main { font-size: 0.875rem; }
+            #prizeInput { font-size: 1rem; }
+            .modal-card { padding: 1.75rem; }
+            .modal-kicker { font-size: 0.875rem; }
+            #modalWinnerName { font-size: 1.875rem; }
+            #modalPrizeDisplay { font-size: 1rem; }
+            #modalRemoveBtn { font-size: 1rem; }
+        }
+
+        @media (min-width: 1024px) {
+            .main-stage { width: 70%; padding: 1rem 1.5rem; }
+            .sidebar { width: 30%; padding: 1rem; }
+            .header-emblem { width: 2.5rem; height: 2.5rem; }
+            .header-title { font-size: 1.25rem; }
+            #centerSpinBtn { width: 6rem; height: 6rem; }
+            .spin-btn-main { font-size: 1rem; }
+            .spin-btn-sub { font-size: 9px; }
+            .prize-banner { padding: 0.625rem 1rem; }
+            .prize-badge-text { font-size: 0.75rem; }
+            #prizeInput { font-size: 1.25rem; }
+            .sidebar-title { font-size: 1rem; }
+            #entriesTextarea { font-size: 15px; }
+            .main-spin-cta { font-size: 1rem; }
+        }
+
+        @media (min-width: 1280px) {
+            .main-stage { width: 72%; }
+            .sidebar { width: 28%; }
+            .header-title { font-size: 1.5rem; }
+        }
     </style>
 </head>
-<body class="w-screen h-screen overflow-hidden flex flex-row select-none">
+<body>
 
     <!-- Ambient Falling Snow & Confetti Overlay Canvas (Non-blocking) -->
-    <canvas id="fxCanvas" class="fixed inset-0 pointer-events-none z-50 w-full h-full"></canvas>
+    <canvas id="fxCanvas"></canvas>
 
     <!-- LEFT / MAIN STAGE (~70% width, full 100vh height, zero scroll) -->
-    <main class="w-[68%] lg:w-[70%] xl:w-[72%] h-full flex flex-col justify-between relative christmas-stage-bg px-4 py-3 lg:px-6 lg:py-4 overflow-hidden">
+    <main class="main-stage christmas-stage-bg">
 
         <!-- Decorative Subtle Winter String Lights Strip at Very Top -->
-        <div class="absolute top-0 left-0 right-0 flex justify-around items-center pointer-events-none px-6 opacity-90 pt-1" aria-hidden="true">
-            <span class="w-2.5 h-2.5 rounded-full bg-sky-400 shadow-[0_0_10px_#38bdf8] bulb-ice"></span>
-            <span class="w-2.5 h-2.5 rounded-full bg-white border border-sky-300 shadow-[0_0_10px_#bae6fd] bulb-berry"></span>
-            <span class="w-2.5 h-2.5 rounded-full bg-rose-500 shadow-[0_0_10px_#f43f5e] bulb-ice"></span>
-            <span class="w-2.5 h-2.5 rounded-full bg-sky-400 shadow-[0_0_10px_#38bdf8] bulb-berry"></span>
-            <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_10px_#22d3ee] bulb-ice"></span>
-            <span class="w-2.5 h-2.5 rounded-full bg-white border border-sky-300 shadow-[0_0_10px_#bae6fd] bulb-berry"></span>
-            <span class="w-2.5 h-2.5 rounded-full bg-rose-500 shadow-[0_0_10px_#f43f5e] bulb-ice"></span>
-            <span class="w-2.5 h-2.5 rounded-full bg-sky-400 shadow-[0_0_10px_#38bdf8] bulb-berry"></span>
-            <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_10px_#22d3ee] bulb-ice"></span>
-            <span class="w-2.5 h-2.5 rounded-full bg-white border border-sky-300 shadow-[0_0_10px_#bae6fd] bulb-berry"></span>
+        <div class="string-lights" aria-hidden="true">
+            <span class="bulb bulb-sky bulb-ice"></span>
+            <span class="bulb bulb-white bulb-berry"></span>
+            <span class="bulb bulb-rose bulb-ice"></span>
+            <span class="bulb bulb-sky bulb-berry"></span>
+            <span class="bulb bulb-cyan bulb-ice"></span>
+            <span class="bulb bulb-white bulb-berry"></span>
+            <span class="bulb bulb-rose bulb-ice"></span>
+            <span class="bulb bulb-sky bulb-berry"></span>
+            <span class="bulb bulb-cyan bulb-ice"></span>
+            <span class="bulb bulb-white bulb-berry"></span>
         </div>
 
         <!-- COMPACT FESTIVE WINTER HEADER -->
-        <header class="flex items-center justify-between gap-3 z-10 shrink-0 pt-2">
-            <div class="flex items-center gap-3 min-w-0">
+        <header class="stage-header">
+            <div class="header-left">
                 <!-- Snowflake Ornament Emblem -->
-                <div class="w-9 h-9 lg:w-10 lg:h-10 rounded-xl bg-gradient-to-br from-sky-500 via-blue-600 to-cyan-500 border border-white flex items-center justify-center shadow-md shadow-sky-500/25 shrink-0">
-                    <svg class="w-5 h-5 lg:w-6 lg:h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <div class="header-emblem">
+                    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/>
                         <circle cx="12" cy="12" r="3" fill="currentColor"/>
                     </svg>
                 </div>
-                <div class="min-w-0">
-                    <h1 class="font-festive text-base sm:text-lg lg:text-xl xl:text-2xl font-black tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-sky-900 via-blue-700 to-cyan-700 truncate">
+                <div style="min-width: 0;">
+                    <h1 class="font-festive header-title truncate">
                         Ruota della Fortuna di Natale — Studentato 1
                     </h1>
-                    <p class="text-[11px] text-slate-600 font-semibold truncate">
+                    <p class="header-subtitle truncate">
                         Edizione Inverno &amp; Feste • Premi Spazio o clicca sul centro per girare
                     </p>
                 </div>
             </div>
 
             <!-- Audio Toggle Button -->
-            <button id="soundToggleBtn" type="button" onclick="toggleSound()" title="Attiva / Disattiva Suoni Natalizi" class="pointer-events-auto shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/90 hover:bg-sky-50 border border-sky-200 text-sky-900 text-xs font-bold transition cursor-pointer shadow-sm">
-                <svg id="soundOnIcon" class="w-4 h-4 text-sky-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <button id="soundToggleBtn" type="button" onclick="toggleSound()" title="Attiva / Disattiva Suoni Natalizi" class="sound-btn pointer-events-auto">
+                <svg id="soundOnIcon" width="16" height="16" style="color: #0284c7;" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
                 </svg>
-                <svg id="soundOffIcon" class="w-4 h-4 text-rose-500 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <svg id="soundOffIcon" width="16" height="16" style="color: #f43f5e;" class="hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
                     <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/>
                 </svg>
-                <span id="soundLabel" class="hidden sm:inline">Audio ON</span>
+                <span id="soundLabel" class="sound-label">Audio ON</span>
             </button>
         </header>
 
         <!-- CENTER STAGE: Maximum-Size Responsive Wheel Container -->
-        <div id="wheelStage" class="flex-1 flex items-center justify-center relative my-1 min-h-0 w-full overflow-hidden">
-            <div id="wheelWrapper" class="relative flex items-center justify-center wheel-glow">
-                <canvas id="wheelCanvas" class="pointer-events-auto block rounded-full cursor-pointer" onclick="triggerSpin()"></canvas>
+        <div id="wheelStage">
+            <div id="wheelWrapper" class="wheel-glow">
+                <canvas id="wheelCanvas" class="pointer-events-auto" onclick="triggerSpin()"></canvas>
 
                 <!-- Center Frosted Ice & Sky Blue SPIN Hub Button -->
-                <button id="centerSpinBtn" type="button" onclick="triggerSpin()" class="spin-pulse pointer-events-auto absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24 rounded-full bg-gradient-to-b from-sky-500 via-blue-600 to-sky-800 border-4 border-white shadow-[0_0_24px_rgba(14,165,233,0.55)] flex flex-col items-center justify-center text-white font-black tracking-wider hover:scale-105 active:scale-95 transition-transform cursor-pointer z-20 group">
-                    <span class="font-festive text-xs sm:text-sm lg:text-base text-white group-hover:text-sky-100 drop-shadow">GIRA!</span>
-                    <span class="text-[8px] lg:text-[9px] text-sky-100 font-bold uppercase tracking-widest">Natale</span>
+                <button id="centerSpinBtn" type="button" onclick="triggerSpin()" class="spin-pulse pointer-events-auto">
+                    <span class="font-festive spin-btn-main">GIRA!</span>
+                    <span class="spin-btn-sub">Natale</span>
                 </button>
             </div>
         </div>
 
         <!-- BOTTOM OF WHEEL STAGE: Editable Prize Bar -->
-        <footer class="shrink-0 z-10 w-full max-w-4xl mx-auto">
-            <div class="prize-banner rounded-2xl border-2 border-sky-300/80 px-3 py-2 lg:px-4 lg:py-2.5 flex items-center gap-3 transition-all focus-within:border-sky-500 focus-within:ring-2 focus-within:ring-sky-400/30">
-                <div class="shrink-0 flex items-center gap-2 bg-sky-100 border border-sky-300 text-sky-900 px-3 py-1.5 rounded-xl">
+        <footer class="stage-footer">
+            <div class="prize-banner">
+                <div class="prize-badge">
                     <!-- Gift Icon -->
-                    <svg class="w-4 h-4 lg:w-5 lg:h-5 shrink-0 text-rose-600" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <svg width="18" height="18" style="flex-shrink: 0; color: #e11d48;" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/>
                     </svg>
-                    <span class="text-[11px] lg:text-xs font-extrabold uppercase tracking-wider whitespace-nowrap">PREMIO IN PALIO:</span>
+                    <span class="prize-badge-text">PREMIO IN PALIO:</span>
                 </div>
 
-                <div class="flex-1 relative flex items-center min-w-0">
+                <div class="prize-input-wrap">
                     <input
                         id="prizeInput"
                         type="text"
                         value="Panettone Artigianale + Spumante"
                         placeholder="Scrivi qui il premio del round..."
                         aria-label="Premio in palio modificabile"
-                        class="w-full bg-transparent text-left text-sm sm:text-base lg:text-xl font-black text-sky-950 placeholder-sky-400 focus:outline-none tracking-tight pr-7"
                     />
-                    <svg class="w-4 h-4 text-sky-500 absolute right-1.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <svg width="16" height="16" style="color: #0ea5e9; position: absolute; right: 6px; pointer-events: none;" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
                     </svg>
                 </div>
@@ -200,46 +868,45 @@
     </main>
 
     <!-- RIGHT SIDEBAR (~30% width, fixed 100vh, ONLY single multi-line textarea) -->
-    <aside class="w-[32%] lg:w-[30%] xl:w-[28%] h-full shrink-0 bg-gradient-to-b from-white via-[#f4faff] to-[#e6f4fe] border-l border-sky-200 flex flex-col justify-between p-3.5 lg:p-4 z-20 shadow-xl overflow-hidden">
+    <aside class="sidebar">
 
         <!-- Top Sidebar Header & Micro-Controls -->
-        <div class="shrink-0 space-y-2">
-            <div class="flex items-center justify-between gap-2">
-                <h2 class="text-sm lg:text-base font-extrabold text-slate-800 tracking-tight flex items-center gap-2">
-                    <span class="w-2.5 h-2.5 rounded-full bg-sky-500 inline-block shadow-[0_0_8px_#0ea5e9]"></span>
-                    <span>Sulla ruota: <span id="participantCount" class="text-sky-600">11 / 11</span></span>
+        <div class="sidebar-top">
+            <div class="sidebar-title-row">
+                <h2 class="sidebar-title">
+                    <span class="status-dot"></span>
+                    <span>Sulla ruota: <span id="participantCount" style="color: #0284c7;">11 / 11</span></span>
                 </h2>
 
                 <!-- Subtle Quick Remove Last Winner Badge (visible if modal closed without removing) -->
-                <button id="sidebarRemoveLastBtn" type="button" onclick="removeLastWinnerFromWheel()" class="pointer-events-auto hidden items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 border border-rose-300 text-[11px] font-bold text-rose-800 transition cursor-pointer truncate max-w-[175px]" title="Escludi l'ultimo vincitore dalla ruota (resta nella lista)">
-                    <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                <button id="sidebarRemoveLastBtn" type="button" onclick="removeLastWinnerFromWheel()" class="pointer-events-auto hidden" title="Escludi l'ultimo vincitore dalla ruota (resta nella lista)">
+                    <svg width="12" height="12" style="flex-shrink: 0;" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
                     <span class="truncate">Escludi: <strong id="sidebarLastWinnerName"></strong></span>
                 </button>
             </div>
 
             <!-- Micro-controls: Mescola & Ricomincia Giro Completo -->
-            <div class="flex items-center justify-between gap-1.5">
-                <button type="button" onclick="shuffleLines()" class="pointer-events-auto px-2.5 py-1.5 rounded-xl bg-white hover:bg-sky-50 border border-sky-200 text-sky-900 text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer shrink-0 shadow-xs" title="Mescola casualmente le righe">
-                    <svg class="w-3.5 h-3.5 text-sky-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            <div class="micro-controls">
+                <button type="button" onclick="shuffleLines()" class="btn-shuffle pointer-events-auto" title="Mescola casualmente le righe">
+                    <svg width="14" height="14" style="color: #0284c7;" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
                     <span>Mescola</span>
                 </button>
 
-                <button id="restartRoundBtn" type="button" onclick="restartFullRound()" disabled class="pointer-events-auto px-3 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 disabled:opacity-45 disabled:pointer-events-none border border-sky-300 text-sky-950 text-xs font-extrabold transition flex items-center gap-1.5 cursor-pointer truncate shadow-xs" title="Rimetti tutti i nomi della lista sulla ruota">
-                    <svg class="w-3.5 h-3.5 text-sky-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                <button id="restartRoundBtn" type="button" onclick="restartFullRound()" disabled class="pointer-events-auto truncate" title="Rimetti tutti i nomi della lista sulla ruota">
+                    <svg width="14" height="14" style="color: #0369a1; flex-shrink: 0;" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
                     <span class="truncate">Ricomincia Giro Completo</span>
                 </button>
             </div>
         </div>
 
         <!-- EXCLUSIVELY ONE MULTI-LINE TEXTAREA (Master List stays intact!) -->
-        <div class="flex-1 my-2 min-h-0 flex flex-col">
+        <div class="textarea-wrap">
             <textarea
                 id="entriesTextarea"
                 oninput="syncItemsFromTextarea()"
                 spellcheck="false"
                 placeholder="Inserisci un nome o elemento per riga..."
                 aria-label="Elenco partecipanti per riga"
-                class="w-full h-full bg-white border-2 border-sky-200 focus:border-sky-500 focus:ring-2 focus:ring-sky-400/20 rounded-2xl p-3.5 text-sm lg:text-[15px] text-slate-800 font-semibold leading-relaxed placeholder-slate-400 focus:outline-none resize-none shadow-inner"
             >P. Fritz
 P. Mario
 Fra. Lorenzo
@@ -253,67 +920,67 @@ Gerald
 Harold</textarea>
         </div>
 
-        <!-- Excluded From Wheel Chips (Names stay in the textarea above; click chip to restore individually or click Ricomincia Giro Completo) -->
-        <div id="extractedSection" class="hidden shrink-0 mb-2 bg-sky-100/85 border border-sky-300 rounded-xl p-2">
-            <div class="flex items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-wider text-sky-900 mb-1.5 px-0.5">
+        <!-- Excluded From Wheel Chips -->
+        <div id="extractedSection" class="hidden">
+            <div class="extracted-header">
                 <span>Già estratti (<span id="extractedCount">0</span>) — restano in lista</span>
-                <button type="button" onclick="restartFullRound()" class="pointer-events-auto text-rose-600 hover:text-rose-700 underline cursor-pointer shrink-0">Ricomincia Giro Completo</button>
+                <button type="button" onclick="restartFullRound()" class="extracted-reset-link pointer-events-auto">Ricomincia Giro Completo</button>
             </div>
-            <div id="extractedChips" class="flex flex-wrap gap-1 max-h-16 overflow-y-auto pr-0.5"></div>
+            <div id="extractedChips"></div>
         </div>
 
         <!-- Bottom Sidebar Controls: Auto-Remove Toggle & Main Spin CTA -->
-        <div class="shrink-0 space-y-2 pt-0.5">
-            <label class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white/90 border border-sky-200 hover:border-sky-400 cursor-pointer transition shadow-xs">
-                <span class="text-xs font-bold text-slate-700">Escludi dalla ruota dopo il giro</span>
-                <input id="autoRemoveToggle" type="checkbox" class="pointer-events-auto w-4 h-4 rounded accent-sky-600 cursor-pointer shrink-0">
+        <div class="sidebar-bottom">
+            <label class="toggle-label">
+                <span class="toggle-text">Escludi dalla ruota dopo il giro</span>
+                <input id="autoRemoveToggle" type="checkbox" class="pointer-events-auto">
             </label>
 
-            <button type="button" onclick="triggerSpin()" class="pointer-events-auto w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-sky-600 via-blue-600 to-cyan-600 hover:from-sky-500 hover:to-cyan-500 active:scale-[0.99] text-white font-festive font-black text-sm lg:text-base tracking-wider uppercase border border-white/60 shadow-lg shadow-sky-600/25 transition cursor-pointer flex items-center justify-center gap-2">
-                <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/></svg>
+            <button type="button" onclick="triggerSpin()" class="main-spin-cta font-festive pointer-events-auto">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/></svg>
                 <span>Gira la Ruota</span>
             </button>
         </div>
     </aside>
 
     <!-- CELEBRATORY WINTER CHRISTMAS WINNER MODAL -->
-    <div id="winnerModal" class="pointer-events-auto fixed inset-0 z-40 hidden items-center justify-center p-4 bg-slate-900/45 backdrop-blur-md">
-        <div class="modal-animate pointer-events-auto relative w-full max-w-md bg-gradient-to-b from-white via-[#f0f9ff] to-[#e0f2fe] border-2 border-sky-300 rounded-3xl p-6 sm:p-7 text-center shadow-[0_20px_60px_rgba(2,132,199,0.28)]">
+    <div id="winnerModal" class="pointer-events-auto hidden">
+        <div class="modal-card modal-animate pointer-events-auto">
 
             <!-- Festive Snowflake / Star Badge -->
-            <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-sky-400 via-blue-600 to-cyan-500 flex items-center justify-center shadow-lg shadow-sky-500/30 border-2 border-white">
-                <svg class="w-9 h-9 text-white" fill="currentColor" viewBox="0 0 24 24">
+            <div class="modal-star-badge">
+                <svg width="36" height="36" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
                 </svg>
             </div>
 
-            <p class="font-festive text-xs sm:text-sm font-extrabold uppercase tracking-[0.22em] text-sky-700">
+            <p class="font-festive modal-kicker">
                 ❄️ Complimenti! ❄️
             </p>
 
             <!-- Winning Name -->
-            <h3 id="modalWinnerName" class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight break-words my-2.5">
+            <h3 id="modalWinnerName">
                 Vincitore
             </h3>
 
             <!-- Current Round Prize Box -->
-            <div class="mt-3 mb-6 bg-white/90 border border-sky-200 rounded-2xl p-3.5 shadow-xs">
-                <span class="block text-[10px] font-bold uppercase tracking-widest text-sky-600 mb-1">Premio Vinto</span>
-                <p id="modalPrizeDisplay" class="text-sm sm:text-base font-extrabold text-slate-800 break-words">
+            <div class="modal-prize-box">
+                <span class="modal-prize-label">Premio Vinto</span>
+                <p id="modalPrizeDisplay">
                     Panettone Artigianale + Spumante
                 </p>
             </div>
 
             <!-- Post-Round Actions -->
-            <div class="space-y-2.5">
-                <button id="modalRemoveBtn" type="button" onclick="removeWinnerAndContinue()" class="pointer-events-auto w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 active:scale-[0.98] text-white font-extrabold text-sm sm:text-base border border-rose-200 shadow-lg shadow-rose-600/25 transition flex items-center justify-center gap-2 cursor-pointer">
-                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <div class="modal-actions">
+                <button id="modalRemoveBtn" type="button" onclick="removeWinnerAndContinue()" class="pointer-events-auto">
+                    <svg width="20" height="20" style="flex-shrink: 0;" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13 7a4 4 0 11-8 0 4 4 0 018 0zM9 14a6 6 0 00-6 6v1h12v-1a6 6 0 00-6-6zM21 12h-6"/>
                     </svg>
                     <span id="modalRemoveBtnLabel">Rimuovi dalla ruota e Continua</span>
                 </button>
 
-                <button type="button" onclick="keepWinnerAndContinue()" class="pointer-events-auto w-full py-3 px-5 rounded-2xl bg-white hover:bg-sky-100 border border-sky-300 text-sky-900 font-bold text-sm transition cursor-pointer">
+                <button type="button" onclick="keepWinnerAndContinue()" class="modal-keep-btn pointer-events-auto">
                     Mantieni sulla ruota e Continua
                 </button>
             </div>
@@ -323,7 +990,6 @@ Harold</textarea>
     <script>
         /**
          * WINTER WONDERLAND WHITE & LIGHT BLUE CHRISTMAS PALETTE
-         * Alternating frosted snow white, sky blue, royal winter blue, glacial cyan, silver ice, and festive berry red
          */
         const CHRISTMAS_PALETTE = [
             { bg: '#ffffff', text: '#0c4a6e' }, // Snow White
@@ -334,7 +1000,7 @@ Harold</textarea>
             { bg: '#e11d48', text: '#ffffff' }  // Festive Holly Berry Accent
         ];
 
-        // Single non-duplicated state declarations
+        // State declarations
         let currentAngle = 0;
         let angularVelocity = 0;
         let isSpinning = false;
@@ -367,7 +1033,7 @@ Harold</textarea>
         let lastWinnerText = null;
 
         /**
-         * WEB AUDIO API: CHRISTMAS SLEIGH BELLS & CHIME FANFARE (Safe fallback if blocked/unavailable)
+         * WEB AUDIO API: CHRISTMAS SLEIGH BELLS & CHIME FANFARE
          */
         let audioCtx = null;
 
@@ -654,16 +1320,16 @@ Harold</textarea>
 
                 const chip = document.createElement('button');
                 chip.type = 'button';
-                chip.className = 'pointer-events-auto inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white hover:bg-sky-600 border border-sky-300 text-[11px] text-sky-950 hover:text-white transition cursor-pointer max-w-full shadow-2xs';
+                chip.className = 'chip-btn pointer-events-auto';
                 chip.title = `"${entry.text}" resta nella lista. Clicca per reinserire solo questo nome.`;
                 chip.onclick = () => restoreExcludedIndex(masterIdx);
 
                 const labelSpan = document.createElement('span');
-                labelSpan.className = 'line-through opacity-75 truncate max-w-[145px]';
+                labelSpan.className = 'chip-label truncate';
                 labelSpan.textContent = entry.text;
 
                 const restoreIcon = document.createElement('span');
-                restoreIcon.className = 'text-sky-600 group-hover:text-white font-bold text-[10px] shrink-0';
+                restoreIcon.className = 'chip-plus';
                 restoreIcon.textContent = '+';
 
                 chip.appendChild(labelSpan);
@@ -773,7 +1439,7 @@ Harold</textarea>
 
                 const dynamicMax = Math.max(11, Math.min(25, Math.floor(outerRadius / (count * 0.43))));
                 const fontSize = Math.min(dynamicMax, Math.floor(outerRadius * 0.08));
-                ctx.font = `800 ${fontSize}px Inter, sans-serif`;
+                ctx.font = `800 ${fontSize}px system-ui, -apple-system, sans-serif`;
 
                 const textRadius = outerRadius - 22;
                 const maxTextWidth = outerRadius * 0.62;
@@ -967,8 +1633,6 @@ Harold</textarea>
 
             modalRemoveBtn.classList.remove('hidden');
             modalRemoveBtn.disabled = isAlreadyExcluded || resolvedIdx === null;
-            modalRemoveBtn.classList.toggle('opacity-55', modalRemoveBtn.disabled);
-            modalRemoveBtn.classList.toggle('pointer-events-none', modalRemoveBtn.disabled);
             modalRemoveBtnLabel.textContent = isAlreadyExcluded
                 ? 'Escluso dalla ruota — Continua'
                 : 'Rimuovi dalla ruota e Continua';
